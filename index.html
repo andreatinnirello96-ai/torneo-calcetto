@@ -291,7 +291,7 @@ S.campionato["Marcatori"]=()=>{
   marcatori.forEach((m,i)=>{if(m[0]!==prev){pos=i+1;prev=m[0]}
     rows+='<tr'+(m[2]===ME?' class="me"':"")+'><td class="l pos">'+pos+'</td><td class="l">'+esc(m[1])+'</td><td class="l">'+esc(m[2])+'</td><td class="pts">'+m[0]+"</td><td>"+(m[4]?'<span class="esp">'+m[4]+" esp.</span>":(m[3]?'<span class="amm">'+m[3]+" amm.</span>":"—"))+"</td></tr>"});
   return "<h2>Classifica marcatori</h2><p class='note'>Campionato, aggiornata alla 6ª giornata. Mario Ranucci è 3° con 9 gol in 4 presenze.</p>"+rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Gol</th><th>Cartellini</th>',rows)};
-S.campionato["Portieri"]=()=>{
+S.campionato["Premi individuali"]=()=>{
   let rows="";portieri.forEach((p,i)=>{rows+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td><td>"+p[3]+"</td></tr>"});
   let h="<h2>Miglior portiere</h2><p class='note'>Campionato: punti miglior portiere e gol subiti alla 6ª giornata.</p>"+rankTable('<th class="l">#</th><th class="l">Portiere</th><th class="l">Squadra</th><th>Punti</th><th>Gol subiti</th>',rows);
   let r2="";migliorGiocatore.forEach((p,i)=>{r2+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td></tr>"});
@@ -318,10 +318,10 @@ function roseSection(){let h="<h2>Rose</h2><p class='note'>Tutte le 8 squadre. (
 S.campionato["Rose"]=roseSection;S.coppa["Rose"]=roseSection;
 const updating=(title,extra)=>"<h2>"+title+"</h2><div class='empty'><b>Dati in aggiornamento</b>"+extra+"</div>";
 S.coppa["Marcatori"]=()=>updating("Classifica marcatori — Coppa","La classifica marcatori di coppa sarà pubblicata appena l'organizzatore fornirà i dati completi dei gironi.");
-S.coppa["Portieri"]=()=>updating("Miglior portiere — Coppa","Le classifiche miglior portiere e miglior giocatore di coppa saranno pubblicate appena l'organizzatore fornirà i dati completi dei gironi.");
+S.coppa["Premi individuali"]=()=>updating("Miglior portiere — Coppa","Le classifiche miglior portiere e miglior giocatore di coppa saranno pubblicate appena l'organizzatore fornirà i dati completi dei gironi.");
 S.coppa["Disciplina"]=()=>updating("Situazione disciplinare — Coppa","La situazione disciplinare di coppa sarà pubblicata appena l'organizzatore fornirà i dati completi dei gironi.");
 S.coppa["Giocatori"]=()=>"<h2>Giocatori Frosinone — Coppa</h2><p class='note'>Gruppo A dopo 3 giornate: Frosinone 4° con 3 punti, 7 gol fatti e 8 subiti. Sconfitta 3-5 col Boca Junior, 0-3 a tavolino col V. Brombeis, vittoria 4-0 in casa dei Lions il 21 dicembre 2026.</p><div class='empty'><b>Statistiche individuali in aggiornamento</b>Presenze, gol e cartellini dei singoli giocatori in coppa saranno pubblicati appena l'organizzatore fornirà i dati completi.</div>";
-const ORDER=["Calendario","Marcatori","Portieri","Disciplina","Giocatori","Rose"];
+const ORDER=["Calendario","Marcatori","Premi individuali","Disciplina","Giocatori","Rose"];
 let macro="campionato",section="Calendario";const filters={campionato:"",coppa:""};
 const macroEl=document.getElementById("macro"),tabs=document.getElementById("tabs"),main=document.getElementById("main");
 function draw(){
