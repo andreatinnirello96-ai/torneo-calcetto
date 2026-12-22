@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frosinone — 6° Campionato dell'Amicizia 2026-2027</title>
+<meta name="description" content="Classifica, risultati, marcatori, portieri, disciplina, giocatori, rose, coppa e prossime partite del Frosinone nel 6° Campionato dell'Amicizia 2026-2027. Aggiornato alla 6ª giornata.">
+<style>
+:root{--bg:#0a1428;--bg2:#0e1c38;--card:#12244a;--card2:#162c59;--line:#22386b;--txt:#f2f5fb;--mut:#9fb0d0;--gold:#f5c518;--gold2:#ffd94d;--green:#2e9e5b;--red:#c0392b;--grey:#5b6b8c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 320px,var(--bg) 100%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 48px}
+header{padding:30px 2px 18px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,11vw,4.4rem);font-weight:900;letter-spacing:.01em;line-height:1.02;margin:6px 0 14px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end}
+.stat b{display:block;font-size:clamp(1.9rem,8vw,2.7rem);font-weight:900;line-height:1}
+.stat b.gold{color:var(--gold)}
+.stat b .dim{color:var(--grey)}
+.stat span{color:var(--mut);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.form{display:flex;align-items:center;gap:7px;margin-top:18px;flex-wrap:wrap}
+.form .lbl{color:var(--mut);margin-right:2px}
+.dot{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff}
+.dot.v{background:var(--green)}.dot.p{background:var(--red)}.dot.n{background:var(--grey)}
+.badge{display:inline-block;background:var(--gold);color:#1a1400;font-weight:800;border-radius:999px;padding:5px 14px;margin-top:14px;font-size:.92rem}
+.sub{color:var(--mut);margin-top:12px;font-size:.95rem}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,20,40,.94);backdrop-filter:blur(6px);padding:10px 0;margin:8px -14px 0;padding-left:14px;padding-right:14px;border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav .row::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.92rem;font-weight:600;cursor:pointer;font-family:inherit}
+nav button.on{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+section{display:none;padding-top:20px}
+section.on{display:block}
+h2{font-size:1.35rem;font-weight:800;margin-bottom:4px}
+h3{font-size:1.05rem;font-weight:800;margin:22px 0 8px;color:var(--gold2)}
+.note{color:var(--mut);font-size:.88rem;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{color:var(--mut);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;text-align:right;padding:10px 4px 8px;border-bottom:1px solid var(--line)}
+th.l,td.l{text-align:left}
+td{padding:9px 4px;border-bottom:1px solid rgba(34,56,107,.55);text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.me td{background:rgba(245,197,24,.09);font-weight:700}
+tr.me td.l{color:var(--gold2)}
+.pos{color:var(--mut);font-weight:700;width:2em}
+.pts{font-weight:900;color:var(--gold2)}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.match{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(34,56,107,.55)}
+.match:last-child{border-bottom:none}
+.match .teams{font-weight:600}
+.match .teams .me{color:var(--gold2)}
+.match .score{font-weight:900;font-size:1.05rem;background:var(--card2);border-radius:8px;padding:2px 10px;white-space:nowrap}
+.giornata{color:var(--gold);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;margin:18px 0 4px}
+.fixture{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(34,56,107,.55)}
+.fixture:last-child{border-bottom:none}
+.fixture .when{flex:0 0 92px}
+.fixture .when b{display:block;font-size:.98rem}
+.fixture .when span{color:var(--mut);font-size:.82rem}
+.fixture .what{flex:1;min-width:0}
+.fixture .what b{font-size:1.02rem}
+.fixture .what .me{color:var(--gold2)}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-top:3px}
+.tag.camp{background:rgba(46,158,91,.22);color:#7ddba6}
+.tag.coppa{background:rgba(245,197,24,.18);color:var(--gold2)}
+.next{border:1px solid var(--gold);border-radius:14px;padding:14px 16px;background:rgba(245,197,24,.07);margin-bottom:16px}
+.next .lbl{color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.next b.big{display:block;font-size:1.3rem;margin:4px 0 2px}
+.next span{color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.player{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.player .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.player .num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--card2);border:2px solid var(--gold);color:var(--gold2);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.player .name{font-weight:800;font-size:1.02rem;line-height:1.25}
+.player .role{color:var(--mut);font-size:.82rem}
+.player dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.player dt{color:var(--mut);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
+.player dd{font-weight:800;font-size:1.05rem}
+.player .pnote{color:var(--mut);font-size:.85rem;margin-top:10px}
+.rose-team{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rose-team h4{font-size:1.02rem;margin-bottom:6px}
+.rose-team.me{border-color:var(--gold)}
+.rose-team.me h4{color:var(--gold2)}
+.rose-team p{color:#d7e0f2;font-size:.92rem}
+.rose-team .cnt{color:var(--mut);font-size:.8rem}
+footer{color:var(--mut);font-size:.85rem;text-align:center;padding-top:28px;border-top:1px solid var(--line);margin-top:30px}
+.amm{color:var(--gold2);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">6° Campionato dell'Amicizia 2026-2027 · 6ª giornata</div>
+  <h1>FROSINONE</h1>
+  <div class="stats">
+    <div class="stat"><b class="gold">3°</b><span>Posto</span></div>
+    <div class="stat"><b>15</b><span>Punti</span></div>
+    <div class="stat"><b>29<span class="dim">/21</span></b><span>Gol fatti/subiti</span></div>
+  </div>
+  <div class="form"><span class="lbl">Percorso:</span>
+    <span class="dot p">P</span><span class="dot v">V</span><span class="dot v">V</span><span class="dot v">V</span><span class="dot v">V</span><span class="dot v">V</span>
+  </div>
+  <div class="badge">5 vittorie di fila</div>
+  <p class="sub">A pari punti con i Lupatelli FC, dietro per lo scontro diretto perso 1-4 alla 1ª giornata. Capolista V. Brombeis con 18 punti. Dati aggiornati alla 6ª giornata di campionato.</p>
+</header>
+
+<nav><div class="row" id="tabs"></div></nav>
+<main id="main"></main>
+
+<footer>Pagina del Frosinone · 6° Campionato dell'Amicizia 2026-2027<br>Dati dai fogli ufficiali dell'organizzatore, aggiornati alla 6ª giornata.</footer>
+</div>
+
+<script>
+"use strict";
+const $=h=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ME="Frosinone";
+const team=n=>n===ME?'<span class="me">'+esc(n)+"</span>":esc(n);
+
+/* ---------- DATI (6ª giornata) ---------- */
+const classifica=[
+[1,"V. Brombeis",18,6,6,0,0,39,10,"+29"],
+[2,"Lupatelli FC",15,6,5,0,1,29,21,"+8"],
+[3,"Frosinone",15,6,5,0,1,29,21,"+8"],
+[4,"Lions",8,6,2,2,2,24,23,"+1"],
+[5,"Poggioreal",6,6,2,0,4,24,26,"-2"],
+[6,"Perden Brema",4,6,1,1,4,21,31,"-10"],
+[7,"Como",3,6,1,0,5,20,30,"-10"],
+[8,"Boca Junior",1,6,0,1,5,15,39,"-24"]];
+
+const prossime=[
+["mar 5 gennaio 2027","21:00","Frosinone","V. Brombeis","Campionato · 7ª giornata","camp"],
+["mer 13 gennaio 2027","20:00","Frosinone","Boca Junior","Coppa Gruppo A · 4ª giornata","coppa"],
+["lun 18 gennaio 2027","21:00","Lupatelli FC","Frosinone","Campionato · 8ª giornata","camp"],
+["lun 25 gennaio 2027","21:00","V. Brombeis","Frosinone","Coppa Gruppo A · 5ª giornata","coppa"],
+["lun 1 febbraio 2027","20:00","Frosinone","Poggioreal","Campionato · 9ª giornata","camp"],
+["mer 10 febbraio 2027","20:00","Frosinone","Lions","Coppa Gruppo A · 6ª giornata","coppa"],
+["lun 15 febbraio 2027","20:00","Perden Brema","Frosinone","Campionato · 10ª giornata","camp"],
+["lun 8 marzo 2027","20:00","Frosinone","Boca Junior","Campionato · 11ª giornata","camp"],
+["mer 31 marzo 2027","21:00","Lions","Frosinone","Campionato · 12ª giornata","camp"],
+["mer 21 aprile 2027","21:00","Como","Frosinone","Campionato · 13ª giornata","camp"],
+["lun 3 maggio 2027","20:00","V. Brombeis","Frosinone","Campionato · 14ª giornata","camp"]];
+
+const risultati=[
+["1ª giornata",[["Como","Poggioreal","5-6"],["Frosinone","Lupatelli FC","1-4"],["Boca Junior","Lions","2-2"],["V. Brombeis","Perden Brema","5-0"]]],
+["2ª giornata",[["Perden Brema","Lions","6-6"],["Lupatelli FC","V. Brombeis","3-4"],["Como","Boca Junior","4-1"],["Poggioreal","Frosinone","2-3"]]],
+["3ª giornata",[["Frosinone","Perden Brema","4-2"],["Lupatelli FC","Boca Junior","3-2"],["Lions","Como","5-2"],["Poggioreal","V. Brombeis","0-5"]]],
+["4ª giornata",[["Perden Brema","Poggioreal","1-7"],["Lions","V. Brombeis","2-4"],["Boca Junior","Frosinone","5-11"],["Lupatelli FC","Como","5-3"]]],
+["5ª giornata",[["Poggioreal","Lupatelli FC","5-7"],["Frosinone","Lions","5-4"],["Boca Junior","Perden Brema","2-6"],["V. Brombeis","Como","8-2"]]],
+["6ª giornata",[["Lupatelli FC","Perden Brema","7-6"],["Boca Junior","V. Brombeis","3-13"],["Frosinone","Como","5-4"],["Poggioreal","Lions","4-5"]]]];
+
+const marcatori=[
+[10,"Lorenzo Salustri","V. Brombeis",0],[10,"Alessio Maccaroni","Poggioreal",1],
+[9,"Mario Ranucci","Frosinone",1],[9,"Alessandro De Falco","V. Brombeis",0],[9,"Davide De Micheli","Lupatelli FC",0],
+[7,"Samuele Tenti","V. Brombeis",1],[7,"Vincenzo De Falco","V. Brombeis",0],
+[6,"Lorenzo Silvestri","Lupatelli FC",0],
+[5,"Massimo Bruschini","Lions",0],[5,"Luca Ottaviani","Frosinone",0],[5,"Gianluca Iannotta","Como",0],
+[4,"Davide Pascarella","Boca Junior",2],[4,"Massimiliano Lucido","Lions",0],[4,"Luca Chieroni","Lions",0],
+[4,"Antony Corvino","Poggioreal",0],[4,"Valerio Polisena","Lupatelli FC",0],[4,"Fabrizio Presta","Perden Brema",0],
+[4,"Silvio Roseo","Lions",0],[4,"Mario Missere","Lions",0],[4,"Valentino Borsa","Perden Brema",2],
+[3,"Ket Vocaj","Como",0],[3,"Mario Pascarella","Frosinone",0],[3,"Michele Colella","Lupatelli FC",0],
+[3,"Giuseppe Andreacchio","Frosinone",0],[3,"Eros Costabile","Como",0],[3,"Massimo Cucci","Lupatelli FC",0],
+[3,"Amir Ghardi","Poggioreal",0],[3,"Mattias Pedro","Como",0],[3,"Stefano Tofani","Perden Brema",0],
+[3,"Manuele Battiata","Frosinone",0],[3,"Cristian Maccioni","Boca Junior",1],[3,"Niccolò Palmieri","V. Brombeis",1],
+[3,"Marco Tempera","Frosinone",1],
+[2,"Daniele Cristiani","Perden Brema",0],[2,"Flavio Pelella","Lupatelli FC",0],[2,"Davide Ussia","Perden Brema",0],
+[2,"Samuele Pasquarelli","V. Brombeis",0],[2,"Devis Torcasso","Boca Junior",0],[2,"Matteo Onorati","Lupatelli FC",0],
+[2,"Gabriel Garzia","Poggioreal",0],[2,"Luca Banovni","Poggioreal",0],[2,"Nikola Bialkov","Frosinone",1],
+[2,"Antonio Mancino","Boca Junior",1],
+[1,"Andrea Andreoni","Como",0],[1,"Dylan Bende","Poggioreal",0],[1,"Francesco Braghini","Lions",0],
+[1,"Yohan De Cardenas","Como",0],[1,"Gabriele Maglio","V. Brombeis",0],[1,"Mario Noro","Perden Brema",0],
+[1,"Maurizio Valori","Como",0],[1,"Franco Simeone","Poggioreal",0],[1,"Antony Berini","Poggioreal",0],
+[1,"Andrea Folco","Frosinone",0],[1,"Fabio Iacovacci","Como",0],[1,"Riccardo Angiolillo","Como",0],
+[1,"Luca Rascalla","Boca Junior",0],[1,"Giovanni Cappuccin","Perden Brema",0],[1,"Daniele Petrivelli","Perden Brema",0],
+[1,"Manuel Ciampini","Perden Brema",0],[1,"Carlo Palladino","Perden Brema",0],[1,"Musso Montarif","Boca Junior",0],
+[1,"Walter Martelli","Como",0],[1,"Francesco Cianci","Boca Junior",1]];
+
+const portieri=[
+["Biagio Agrello","Lions",4,15],["Alessandro Cucci","Lupatelli FC",3,19],
+["Gabriele Salustri","V. Brombeis",3,7],["Gaetano Laroui","Poggioreal",3,20],
+["Francesco Iodice","Como",2,16],["Fabio Perrone","Perden Brema",2,31],
+["Loris Fabbro","Boca Junior",2,31],["Antonello Pittiglio","Como",1,14],
+["Luca Ottaviani","Frosinone",1,2],["Damiano Tenti","V. Brombeis",1,3],
+["Lorenzo Piva","Boca Junior",1,2],
+["Luigi Del Signore","Frosinone",0,9],["Simone Tinnirello","Frosinone",0,8],
+["Luca Pascali","Boca Junior",0,6],["Daniele Di Senso","Lions",0,6],
+["Vittorio Costante","Poggioreal",0,5],["Roberto Quintiliani","Frosinone",0,2],
+["Stefano Tiburzi","Lions",0,2]];
+
+const migliorGiocatore=[
+["Davide De Micheli","Lupatelli FC",3],
+["Alessio Maccaroni","Poggioreal",2],["Luca Ottaviani","Frosinone",2],
+["Mario Ranucci","Frosinone",2],["Samuele Tenti","V. Brombeis",2],
+["Alessandro De Falco","V. Brombeis",2],
+["Gianluca Iannotta","Como",1],["Massimo Cucci","Lupatelli FC",1],
+["Mario Missere","Lions",1],["Massimo Bruschini","Lions",1],
+["Massimiliano Lucido","Lions",1],["Francesco Braghini","Lions",1],
+["Lorenzo Salustri","V. Brombeis",1],["Vincenzo De Falco","V. Brombeis",1],
+["Stefano Tofani","Perden Brema",1],["Fabrizio Presta","Perden Brema",1],
+["Manuele Battiata","Frosinone",1]];
+
+const disciplina=[
+["Davide Pascarella","Boca Junior",2,""],["Valentino Borsa","Perden Brema",2,""],
+["Cristian Maccioni","Boca Junior",1,""],["Devis Torcasso","Boca Junior",1,""],
+["Francesco Cianci","Boca Junior",1,""],["Antonio Mancino","Boca Junior",1,""],
+["Mario Ranucci","Frosinone",1,""],["Nikola Bialkov","Frosinone",1,""],
+["Marco Tempera","Frosinone",1,"Squalificato 3ª-4ª giornata"],
+["Niccolò Palmieri","V. Brombeis",1,""],["Gaetano Laroui","Poggioreal",1,""],
+["Alessio Maccaroni","Poggioreal",1,""],["Samuele Tenti","V. Brombeis",1,""]];
+
+const giocatori=[
+[1,"Andrea Tinnirello","Capitano","2 (5ª, 6ª)","0","0","0","0","Rientro: prime presenze alla 5ª e 6ª giornata."],
+[2,"Roberto Quintiliani","Portiere","1 (2ª)","—","—","—","0","2 gol subiti."],
+[3,"Luigi Del Signore","Portiere","2 (1ª, 4ª)","—","—","—","0","9 gol subiti."],
+[4,"Simone Tinnirello","Portiere","2 (5ª, 6ª)","—","—","—","0","8 gol subiti."],
+[5,"Marco Tempera","Giocatore","4","3","0,75","0","1","Squalificato alla 3ª e 4ª giornata."],
+[6,"Luca Ottaviani","Giocatore / portiere","4","5","1,25","2","0","In porta alla 3ª: 2 gol subiti e 1 punto miglior portiere."],
+[7,"Andrea Folco","Giocatore","2","1","0,50","0","0",""],
+[8,"Emanuele Onori","Giocatore","4","0","0","0","0",""],
+[9,"Giuseppe Andreacchio","Giocatore","4","3","0,75","0","0",""],
+[10,"Nikola Bialkov","Giocatore","6","2","0,33","0","1","Sempre presente."],
+[11,"Cristian Carelli","Giocatore","1","0","0","0","0",""],
+[12,"Mario Ranucci","Giocatore","4","9","2,25","2","1","Capocannoniere della squadra, 3° nella classifica marcatori."],
+[13,"Mario Pascarella","Giocatore","2","3","1,50","0","0",""],
+[14,"Francesco Renga","Giocatore","1","0","0","0","0",""],
+[15,"Giovanni Tofani","Giocatore","2","0","0","0","0",""],
+[16,"Manuel Battiata","Giocatore","1 (6ª)","3","3,00","1","0","Tripletta e miglior giocatore alla 6ª giornata."],
+[17,"Tommaso De Amicis","Giocatore","2","0","0","0","0",""]];
+
+const rose=[
+["Frosinone",["Andrea Tinnirello (C)","Roberto Quintiliani (P)","Luigi Del Signore (P)","Simone Tinnirello (P)","Marco Tempera","Luca Ottaviani","Andrea Folco","Emanuele Onori","Giuseppe Andreacchio","Nikola Bialkov","Cristian Carelli","Mario Ranucci","Mario Pascarella","Francesco Renga","Giovanni Tofani","Manuel Battiata","Tommaso De Amicis"]],
+["V. Brombeis",["Lorenzo Salustri (C)","Francesco Clavari (P)","Gabriele Salustri (P)","Damiano Tenti (P)","Niccolò Palmieri","Samuele Tenti","Samuele Pasquarelli","Vincenzo De Falco","Alessandro De Falco","Leonardo Picotti","Gabriele Santoro","Gabriele Maglio","Francesco Trulli","Matteo Cassoli","Daniel Maresi","Vittorio Tomsa"]],
+["Lupatelli FC",["Alessandro Cucci (C)","Cristian Busti (P)","Mirko Prini (P)","Massimo Cucci","Valerio Polisena","Davide De Micheli","Lorenzo Silvestri","Mirko Gallotti","Michele Colella","Flavio Pelella","Lorenzo Truffi","David Balan","Matteo Onorati"]],
+["Lions",["Stefano Tiburzi (C)","Biagio Agrello (P)","Daniele Di Senso (P)","Silvio Roseo","Luca Chieroni","Mario Missere","Massimo Bruschini","Massimiliano Lucido","Francesco Braghini","Daniele Ottaviani","Agostino Bellai"]],
+["Poggioreal",["Giancarlo De Cupis (C)","Gaetano Laroui (P)","Luciano Gabrieli (P)","Vittorio Costante (P)","Alessio Maccaroni","Gabriel Garzia","Angelo Franzolini","Dylan Bende","Lorenzo Dima","Antony Corvino","Gioele De Cupis","Flavio Mancone","Amir Ghardi","Franco Simeone","Luca Banovni","Antony Berini","Roberto De Cupis"]],
+["Perden Brema",["Carlo Palladino (C)","Fabio Perrone (P)","Davide Ussia","Daniele Cristiani","Stefano Tofani","Mario Noro","Giovanni Cappuccin","Ernesto Parziale","Daniele Petrivelli","Mirko Petroianni","Valentino Borsa","Manuel Ciampini","Simone Moncada","Angelo Cinelli","Manuel Gubbitosi","Fabrizio Presta","Alessio Gabriele"]],
+["Como",["Maurizio Valori (C)","Antonello Pittiglio (P)","Francesco Iodice (P)","Yohan De Cardenas","Valentin Simov","Andrea Andreoni","Walter Martelli","Vitor Lopez","Gianluca Iannotta","Eros Costabile","Ani Belaj","Ket Vocaj","Abi Abhishek","Fabio Iacovacci","Riccardo Angiolillo","Mattias Pedro","Antonio Marchesano"]],
+["Boca Junior",["Manuel Torcasso (C)","Loris Fabbro (P)","Lorenzo Piva (P)","Luca Pascali","Cherif Okba","Luca Rascalla","Devis Torcasso","Cristian Maccioni","Davide Pascarella","Antonio Mancino","Simone Abate","Massimo Secchi","Musso Montarif","Stefano D'Este","Samuele Andronetti","Francesco Cianci","Efisio Serra"]]];
+
+const coppaA=[
+[1,"V. Brombeis",6,3,2,0,1,14,4,"+10"],
+[2,"Lions",4,3,1,1,1,5,8,"-3"],
+[3,"Boca Junior",4,3,1,1,1,8,14,"-6"],
+[4,"Frosinone",3,3,1,0,2,7,8,"-1"]];
+const coppaARisultati=[
+["1ª giornata · 2 novembre 2026",[["Boca Junior","Frosinone","5-3"],["V. Brombeis","Lions","2-3"]]],
+["2ª giornata · 25 novembre 2026",[["Lions","Boca Junior","2-2"],["Frosinone","V. Brombeis","0-3 a tavolino"]]],
+["3ª giornata · 21 dicembre 2026",[["Lions","Frosinone","0-4"],["Boca Junior","V. Brombeis","1-9"]]]];
+const coppaB=[
+[1,"Lupatelli FC",3,1,1,0,0,7,1,"+6"],
+[2,"Poggioreal",3,1,1,0,0,5,3,"+2"],
+[3,"Como",0,1,0,0,1,3,5,"-2"],
+[4,"Perden Brema",0,1,0,0,1,1,7,"-6"]];
+const coppaBRisultati=[
+["1ª giornata · 4 novembre 2026",[["Como","Poggioreal","3-5"],["Lupatelli FC","Perden Brema","7-1"]]]];
+/* ---------- RENDER ---------- */
+function standingsTable(rows){
+  let h='<div class="card scrollx"><table><thead><tr><th class="l">#</th><th class="l">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>DR</th></tr></thead><tbody>';
+  for(const r of rows){
+    h+='<tr'+(r[1]===ME?' class="me"':"")+'><td class="l pos">'+r[0]+'</td><td class="l">'+esc(r[1])+'</td><td class="pts">'+r[2]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td><td>"+r[5]+"</td><td>"+r[6]+"</td><td>"+r[7]+"</td><td>"+r[8]+"</td><td>"+r[9]+"</td></tr>";
+  }
+  return h+"</tbody></table></div>";
+}
+function matchList(groups){
+  let h="";
+  for(const [g,ms] of groups){
+    h+='<div class="giornata">'+esc(g)+'</div><div class="card">';
+    for(const m of ms) h+='<div class="match"><span class="teams">'+team(m[0])+" – "+team(m[1])+'</span><span class="score">'+esc(m[2])+"</span></div>";
+    h+="</div>";
+  }
+  return h;
+}
+function rankTable(head,rows){
+  let h='<div class="card scrollx"><table><thead><tr>'+head+"</tr></thead><tbody>"+rows+"</tbody></table></div>";
+  return h;
+}
+
+const sections={};
+sections["Classifica"]="<h2>Classifica</h2><p class='note'>Campionato dopo 6 giornate. Frosinone 3° a 15 punti, a pari punti con i Lupatelli FC.</p>"+standingsTable(classifica);
+
+(function(){
+  const n=prossime[0];
+  let h="<h2>Prossime partite</h2><p class='note'>Tutte le prossime gare del Frosinone da calendario ufficiale, campionato e coppa.</p>";
+  h+='<div class="next"><span class="lbl">Prossima partita</span><b class="big">'+team(n[2])+" – "+team(n[3])+"</b><span>"+esc(n[0])+" · ore "+esc(n[1])+" · "+esc(n[4])+"</span></div>";
+  h+='<div class="card">';
+  for(const f of prossime){
+    h+='<div class="fixture"><div class="when"><b>'+esc(f[0])+'</b><span>ore '+esc(f[1])+'</span></div><div class="what"><b>'+team(f[2])+" – "+team(f[3])+'</b><br><span class="tag '+f[5]+'">'+esc(f[4])+"</span></div></div>";
+  }
+  h+="</div><p class='note'>A seguire le fasi finali di coppa (Champions / Europa / Conference) da febbraio a maggio, con incroci da definire in base ai gironi.</p>";
+  sections["Prossime partite"]=h;
+})();
+
+sections["Risultati"]="<h2>Risultati</h2><p class='note'>Campionato, giornate 1-6. Percorso Frosinone: sconfitta all'esordio, poi cinque vittorie di fila.</p>"+matchList(risultati);
+
+(function(){
+  let rows="",pos=0,prev=null;
+  marcatori.forEach((m,i)=>{
+    if(m[0]!==prev){pos=i+1;prev=m[0]}
+    rows+='<tr'+(m[2]===ME?' class="me"':"")+'><td class="l pos">'+pos+'</td><td class="l">'+esc(m[1])+'</td><td class="l">'+esc(m[2])+'</td><td class="pts">'+m[0]+"</td><td>"+(m[3]?'<span class="amm">'+m[3]+" amm.</span>":"—")+"</td></tr>";
+  });
+  sections["Marcatori"]="<h2>Classifica marcatori</h2><p class='note'>Aggiornata alla 6ª giornata. Mario Ranucci è 3° con 9 gol in 4 presenze.</p>"+
+    rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Gol</th><th>Ammonizioni</th>',rows);
+})();
+
+(function(){
+  let rows="";
+  portieri.forEach((p,i)=>{
+    rows+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td><td>"+p[3]+"</td></tr>";
+  });
+  let h="<h2>Miglior portiere</h2><p class='note'>Punti miglior portiere e gol subiti, alla 6ª giornata.</p>"+
+    rankTable('<th class="l">#</th><th class="l">Portiere</th><th class="l">Squadra</th><th>Punti</th><th>Gol subiti</th>',rows);
+  let r2="";
+  migliorGiocatore.forEach((p,i)=>{
+    r2+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td></tr>";
+  });
+  h+="<h3>Miglior giocatore</h3><p class='note'>Punti totali alla 6ª giornata.</p>"+
+    rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Punti</th>',r2);
+  sections["Portieri"]=h;
+})();
+
+(function(){
+  let rows="";
+  disciplina.forEach(d=>{
+    rows+='<tr'+(d[1]===ME?' class="me"':"")+'><td class="l">'+esc(d[0])+'</td><td class="l">'+esc(d[1])+'</td><td class="amm">'+d[2]+"</td><td class='l'>"+esc(d[3]||"—")+"</td></tr>";
+  });
+  sections["Disciplina"]="<h2>Situazione disciplinare</h2><p class='note'>Ammonizioni totali alla 6ª giornata, dai fogli dell'organizzatore.</p>"+
+    rankTable('<th class="l">Giocatore</th><th class="l">Squadra</th><th>Ammonizioni</th><th class="l">Note</th>',rows);
+})();
+
+(function(){
+  let h="<h2>Giocatori Frosinone</h2><p class='note'>Schede dei 17 giocatori. Presenze registrate nei fogli dell'organizzatore alla 6ª giornata; media gol per presenza.</p><div class='grid'>";
+  for(const g of giocatori){
+    h+='<div class="player"><div class="top"><span class="num">'+g[0]+'</span><div><div class="name">'+esc(g[1])+'</div><div class="role">'+esc(g[2])+"</div></div></div>"+
+      "<dl><div><dt>Presenze</dt><dd>"+esc(g[3])+"</dd></div><div><dt>Gol</dt><dd>"+esc(g[4])+"</dd></div><div><dt>Media gol</dt><dd>"+esc(g[5])+"</dd></div><div><dt>Punti MVP</dt><dd>"+esc(g[6])+"</dd></div></dl>"+
+      (g[8]?'<p class="pnote">'+esc(g[8])+" Ammonizioni: "+esc(g[7])+".</p>":'<p class="pnote">Ammonizioni: '+esc(g[7])+".</p>")+"</div>";
+  }
+  sections["Giocatori"]=h+"</div>";
+})();
+
+(function(){
+  let h="<h2>Rose</h2><p class='note'>Tutte le 8 squadre del campionato. (C) capitano, (P) portiere.</p>";
+  for(const [name,players] of rose){
+    h+='<div class="rose-team'+(name===ME?" me":"")+'"><h4>'+esc(name)+' <span class="cnt">· '+players.length+" giocatori</span></h4><p>"+players.map(esc).join(" · ")+"</p></div>";
+  }
+  sections["Rose"]=h;
+})();
+
+sections["Coppa"]="<h2>Coppa</h2><p class='note'>Competizione parallela al campionato: due gironi da 4, andata e ritorno, poi fasi finali.</p>"+
+  "<h3>Gruppo A — classifica dopo 3 giornate</h3>"+standingsTable(coppaA)+
+  "<p class='note'>Frosinone 4° con 3 punti: sconfitta 3-5 col Boca Junior, 0-3 a tavolino col V. Brombeis e vittoria 4-0 in casa dei Lions il 21 dicembre 2026.</p>"+
+  matchList(coppaARisultati)+
+  "<h3>Gruppo B — dati parziali</h3><p class='note'>Dati ufficiali disponibili solo dopo la 1ª giornata: classifica e risultati successivi non ancora ricevuti.</p>"+
+  standingsTable(coppaB)+matchList(coppaBRisultati);
+
+const order=["Classifica","Prossime partite","Risultati","Marcatori","Portieri","Disciplina","Giocatori","Rose","Coppa"];
+const tabs=document.getElementById("tabs"),main=document.getElementById("main");
+order.forEach((name,i)=>{
+  const b=document.createElement("button");b.textContent=name;b.type="button";
+  const s=document.createElement("section");s.innerHTML=sections[name];
+  if(i===0){b.classList.add("on");s.classList.add("on")}
+  b.addEventListener("click",()=>{
+    tabs.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+    main.querySelectorAll("section").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");s.classList.add("on");
+    window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"});
+  });
+  tabs.appendChild(b);main.appendChild(s);
+});
+</script>
+</body>
+</html>
