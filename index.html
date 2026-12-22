@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frosinone — 6° Campionato dell'Amicizia 2026-2027</title>
-<meta name="description" content="Classifica, risultati, marcatori, portieri, disciplina, giocatori, rose, coppa e prossime partite del Frosinone nel 6° Campionato dell'Amicizia 2026-2027. Aggiornato alla 6ª giornata.">
+<meta name="description" content="Campionato e coppa: calendario, marcatori, portieri, disciplina, giocatori e rose del Frosinone nel 6° Campionato dell'Amicizia 2026-2027. Aggiornato alla 6ª giornata.">
 <style>
 :root{--bg:#0a1428;--bg2:#0e1c38;--card:#12244a;--card2:#162c59;--line:#22386b;--txt:#f2f5fb;--mut:#9fb0d0;--gold:#f5c518;--gold2:#ffd94d;--green:#2e9e5b;--red:#c0392b;--grey:#5b6b8c}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -86,6 +86,25 @@ tr.me td.l{color:var(--gold2)}
 .rose-team .cnt{color:var(--mut);font-size:.8rem}
 footer{color:var(--mut);font-size:.85rem;text-align:center;padding-top:28px;border-top:1px solid var(--line);margin-top:30px}
 .amm{color:var(--gold2);font-weight:700}
+
+.macro{display:flex;gap:8px;margin-bottom:10px}
+.macro button{flex:1;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:1.02rem;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:.04em;text-transform:uppercase}
+.macro button.on{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+select.filter{width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:1rem;font-family:inherit;margin-bottom:14px}
+.cal-match{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(34,56,107,.55)}
+.cal-match:last-child{border-bottom:none}
+.cal-match .when{flex:0 0 118px;color:var(--mut);font-size:.84rem}
+.cal-match .when b{display:block;color:var(--txt);font-size:.9rem}
+.cal-match .teams{flex:1;min-width:0;font-weight:600}
+.cal-match .teams .me{color:var(--gold2)}
+.cal-match .score{font-weight:900;background:var(--card2);border-radius:8px;padding:2px 10px;white-space:nowrap}
+.cal-match .vs{color:var(--mut);font-size:.85rem;white-space:nowrap}
+.cal-match.me-match{background:rgba(245,197,24,.06);border-radius:8px;padding-left:8px;padding-right:8px}
+.cal-match.next-match{outline:1px solid var(--gold);border-radius:8px;padding-left:8px;padding-right:8px}
+.next-tag{color:var(--gold);font-weight:800;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;display:block}
+.esp{color:#ff7b6b;font-weight:700}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:22px 18px;text-align:center;color:var(--mut)}
+.empty b{color:var(--gold2);display:block;font-size:1.05rem;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -105,20 +124,19 @@ footer{color:var(--mut);font-size:.85rem;text-align:center;padding-top:28px;bord
   <p class="sub">A pari punti con i Lupatelli FC, dietro per lo scontro diretto perso 1-4 alla 1ª giornata. Capolista V. Brombeis con 18 punti. Dati aggiornati alla 6ª giornata di campionato.</p>
 </header>
 
-<nav><div class="row" id="tabs"></div></nav>
+<nav><div class="macro" id="macro"></div><div class="row" id="tabs"></div></nav>
 <main id="main"></main>
 
-<footer>Pagina del Frosinone · 6° Campionato dell'Amicizia 2026-2027<br>Dati dai fogli ufficiali dell'organizzatore, aggiornati alla 6ª giornata.</footer>
+<footer>Pagina del Frosinone · 6° Campionato dell'Amicizia 2026-2027<br>Dati dai fogli ufficiali dell'organizzatore: campionato aggiornato alla 6ª giornata, coppa Gruppo A dopo 3 giornate.</footer>
 </div>
 
 <script>
 "use strict";
-const $=h=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ME="Frosinone";
 const team=n=>n===ME?'<span class="me">'+esc(n)+"</span>":esc(n);
 
-/* ---------- DATI (6ª giornata) ---------- */
+/* ---------- DATI ---------- */
 const classifica=[
 [1,"V. Brombeis",18,6,6,0,0,39,10,"+29"],
 [2,"Lupatelli FC",15,6,5,0,1,29,21,"+8"],
@@ -129,52 +147,31 @@ const classifica=[
 [7,"Como",3,6,1,0,5,20,30,"-10"],
 [8,"Boca Junior",1,6,0,1,5,15,39,"-24"]];
 
-const prossime=[
-["mar 5 gennaio 2027","21:00","Frosinone","V. Brombeis","Campionato · 7ª giornata","camp"],
-["mer 13 gennaio 2027","20:00","Frosinone","Boca Junior","Coppa Gruppo A · 4ª giornata","coppa"],
-["lun 18 gennaio 2027","21:00","Lupatelli FC","Frosinone","Campionato · 8ª giornata","camp"],
-["lun 25 gennaio 2027","21:00","V. Brombeis","Frosinone","Coppa Gruppo A · 5ª giornata","coppa"],
-["lun 1 febbraio 2027","20:00","Frosinone","Poggioreal","Campionato · 9ª giornata","camp"],
-["mer 10 febbraio 2027","20:00","Frosinone","Lions","Coppa Gruppo A · 6ª giornata","coppa"],
-["lun 15 febbraio 2027","20:00","Perden Brema","Frosinone","Campionato · 10ª giornata","camp"],
-["lun 8 marzo 2027","20:00","Frosinone","Boca Junior","Campionato · 11ª giornata","camp"],
-["mer 31 marzo 2027","21:00","Lions","Frosinone","Campionato · 12ª giornata","camp"],
-["mer 21 aprile 2027","21:00","Como","Frosinone","Campionato · 13ª giornata","camp"],
-["lun 3 maggio 2027","20:00","V. Brombeis","Frosinone","Campionato · 14ª giornata","camp"]];
-
-const risultati=[
-["1ª giornata",[["Como","Poggioreal","5-6"],["Frosinone","Lupatelli FC","1-4"],["Boca Junior","Lions","2-2"],["V. Brombeis","Perden Brema","5-0"]]],
-["2ª giornata",[["Perden Brema","Lions","6-6"],["Lupatelli FC","V. Brombeis","3-4"],["Como","Boca Junior","4-1"],["Poggioreal","Frosinone","2-3"]]],
-["3ª giornata",[["Frosinone","Perden Brema","4-2"],["Lupatelli FC","Boca Junior","3-2"],["Lions","Como","5-2"],["Poggioreal","V. Brombeis","0-5"]]],
-["4ª giornata",[["Perden Brema","Poggioreal","1-7"],["Lions","V. Brombeis","2-4"],["Boca Junior","Frosinone","5-11"],["Lupatelli FC","Como","5-3"]]],
-["5ª giornata",[["Poggioreal","Lupatelli FC","5-7"],["Frosinone","Lions","5-4"],["Boca Junior","Perden Brema","2-6"],["V. Brombeis","Como","8-2"]]],
-["6ª giornata",[["Lupatelli FC","Perden Brema","7-6"],["Boca Junior","V. Brombeis","3-13"],["Frosinone","Como","5-4"],["Poggioreal","Lions","4-5"]]]];
-
 const marcatori=[
-[10,"Lorenzo Salustri","V. Brombeis",0],[10,"Alessio Maccaroni","Poggioreal",1],
-[9,"Mario Ranucci","Frosinone",1],[9,"Alessandro De Falco","V. Brombeis",0],[9,"Davide De Micheli","Lupatelli FC",0],
-[7,"Samuele Tenti","V. Brombeis",1],[7,"Vincenzo De Falco","V. Brombeis",0],
-[6,"Lorenzo Silvestri","Lupatelli FC",0],
-[5,"Massimo Bruschini","Lions",0],[5,"Luca Ottaviani","Frosinone",0],[5,"Gianluca Iannotta","Como",0],
-[4,"Davide Pascarella","Boca Junior",2],[4,"Massimiliano Lucido","Lions",0],[4,"Luca Chieroni","Lions",0],
-[4,"Antony Corvino","Poggioreal",0],[4,"Valerio Polisena","Lupatelli FC",0],[4,"Fabrizio Presta","Perden Brema",0],
-[4,"Silvio Roseo","Lions",0],[4,"Mario Missere","Lions",0],[4,"Valentino Borsa","Perden Brema",2],
-[3,"Ket Vocaj","Como",0],[3,"Mario Pascarella","Frosinone",0],[3,"Michele Colella","Lupatelli FC",0],
-[3,"Giuseppe Andreacchio","Frosinone",0],[3,"Eros Costabile","Como",0],[3,"Massimo Cucci","Lupatelli FC",0],
-[3,"Amir Ghardi","Poggioreal",0],[3,"Mattias Pedro","Como",0],[3,"Stefano Tofani","Perden Brema",0],
-[3,"Manuele Battiata","Frosinone",0],[3,"Cristian Maccioni","Boca Junior",1],[3,"Niccolò Palmieri","V. Brombeis",1],
-[3,"Marco Tempera","Frosinone",1],
-[2,"Daniele Cristiani","Perden Brema",0],[2,"Flavio Pelella","Lupatelli FC",0],[2,"Davide Ussia","Perden Brema",0],
-[2,"Samuele Pasquarelli","V. Brombeis",0],[2,"Devis Torcasso","Boca Junior",0],[2,"Matteo Onorati","Lupatelli FC",0],
-[2,"Gabriel Garzia","Poggioreal",0],[2,"Luca Banovni","Poggioreal",0],[2,"Nikola Bialkov","Frosinone",1],
-[2,"Antonio Mancino","Boca Junior",1],
-[1,"Andrea Andreoni","Como",0],[1,"Dylan Bende","Poggioreal",0],[1,"Francesco Braghini","Lions",0],
-[1,"Yohan De Cardenas","Como",0],[1,"Gabriele Maglio","V. Brombeis",0],[1,"Mario Noro","Perden Brema",0],
-[1,"Maurizio Valori","Como",0],[1,"Franco Simeone","Poggioreal",0],[1,"Antony Berini","Poggioreal",0],
-[1,"Andrea Folco","Frosinone",0],[1,"Fabio Iacovacci","Como",0],[1,"Riccardo Angiolillo","Como",0],
-[1,"Luca Rascalla","Boca Junior",0],[1,"Giovanni Cappuccin","Perden Brema",0],[1,"Daniele Petrivelli","Perden Brema",0],
-[1,"Manuel Ciampini","Perden Brema",0],[1,"Carlo Palladino","Perden Brema",0],[1,"Musso Montarif","Boca Junior",0],
-[1,"Walter Martelli","Como",0],[1,"Francesco Cianci","Boca Junior",1]];
+[10,"Lorenzo Salustri","V. Brombeis",0,0],[10,"Alessio Maccaroni","Poggioreal",1,0],
+[9,"Mario Ranucci","Frosinone",1,0],[9,"Alessandro De Falco","V. Brombeis",0,0],[9,"Davide De Micheli","Lupatelli FC",0,0],
+[7,"Samuele Tenti","V. Brombeis",1,0],[7,"Vincenzo De Falco","V. Brombeis",0,0],
+[6,"Lorenzo Silvestri","Lupatelli FC",0,0],
+[5,"Massimo Bruschini","Lions",0,0],[5,"Luca Ottaviani","Frosinone",0,0],[5,"Gianluca Iannotta","Como",0,0],
+[4,"Davide Pascarella","Boca Junior",2,0],[4,"Massimiliano Lucido","Lions",0,0],[4,"Luca Chieroni","Lions",0,0],
+[4,"Antony Corvino","Poggioreal",0,0],[4,"Valerio Polisena","Lupatelli FC",0,0],[4,"Fabrizio Presta","Perden Brema",0,0],
+[4,"Silvio Roseo","Lions",0,0],[4,"Mario Missere","Lions",0,0],[4,"Valentino Borsa","Perden Brema",2,0],
+[3,"Ket Vocaj","Como",0,0],[3,"Mario Pascarella","Frosinone",0,0],[3,"Michele Colella","Lupatelli FC",0,0],
+[3,"Giuseppe Andreacchio","Frosinone",0,0],[3,"Eros Costabile","Como",0,0],[3,"Massimo Cucci","Lupatelli FC",0,0],
+[3,"Amir Ghardi","Poggioreal",0,0],[3,"Mattias Pedro","Como",0,0],[3,"Stefano Tofani","Perden Brema",0,0],
+[3,"Manuele Battiata","Frosinone",0,0],[3,"Cristian Maccioni","Boca Junior",1,0],[3,"Niccolò Palmieri","V. Brombeis",1,0],
+[3,"Marco Tempera","Frosinone",0,1],
+[2,"Daniele Cristiani","Perden Brema",0,0],[2,"Flavio Pelella","Lupatelli FC",0,0],[2,"Davide Ussia","Perden Brema",0,0],
+[2,"Samuele Pasquarelli","V. Brombeis",0,0],[2,"Devis Torcasso","Boca Junior",0,0],[2,"Matteo Onorati","Lupatelli FC",0,0],
+[2,"Gabriel Garzia","Poggioreal",0,0],[2,"Luca Banovni","Poggioreal",0,0],[2,"Nikola Bialkov","Frosinone",1,0],
+[2,"Antonio Mancino","Boca Junior",0,1],
+[1,"Andrea Andreoni","Como",0,0],[1,"Dylan Bende","Poggioreal",0,0],[1,"Francesco Braghini","Lions",0,0],
+[1,"Yohan De Cardenas","Como",0,0],[1,"Gabriele Maglio","V. Brombeis",0,0],[1,"Mario Noro","Perden Brema",0,0],
+[1,"Maurizio Valori","Como",0,0],[1,"Franco Simeone","Poggioreal",0,0],[1,"Antony Berini","Poggioreal",0,0],
+[1,"Andrea Folco","Frosinone",0,0],[1,"Fabio Iacovacci","Como",0,0],[1,"Riccardo Angiolillo","Como",0,0],
+[1,"Luca Rascalla","Boca Junior",0,0],[1,"Giovanni Cappuccin","Perden Brema",0,0],[1,"Daniele Petrivelli","Perden Brema",0,0],
+[1,"Manuel Ciampini","Perden Brema",0,0],[1,"Carlo Palladino","Perden Brema",0,0],[1,"Musso Montarif","Boca Junior",0,0],
+[1,"Walter Martelli","Como",0,0],[1,"Francesco Cianci","Boca Junior",1,0]];
 
 const portieri=[
 ["Biagio Agrello","Lions",4,15],["Alessandro Cucci","Lupatelli FC",3,19],
@@ -201,20 +198,26 @@ const migliorGiocatore=[
 ["Manuele Battiata","Frosinone",1]];
 
 const disciplina=[
-["Davide Pascarella","Boca Junior",2,""],["Valentino Borsa","Perden Brema",2,""],
-["Cristian Maccioni","Boca Junior",1,""],["Devis Torcasso","Boca Junior",1,""],
-["Francesco Cianci","Boca Junior",1,""],["Antonio Mancino","Boca Junior",1,""],
-["Mario Ranucci","Frosinone",1,""],["Nikola Bialkov","Frosinone",1,""],
-["Marco Tempera","Frosinone",1,"Squalificato 3ª-4ª giornata"],
-["Niccolò Palmieri","V. Brombeis",1,""],["Gaetano Laroui","Poggioreal",1,""],
-["Alessio Maccaroni","Poggioreal",1,""],["Samuele Tenti","V. Brombeis",1,""]];
+["Davide Pascarella","Boca Junior",2,0,""],
+["Valentino Borsa","Perden Brema",2,0,""],
+["Cristian Maccioni","Boca Junior",1,0,""],
+["Devis Torcasso","Boca Junior",1,0,""],
+["Francesco Cianci","Boca Junior",1,0,""],
+["Antonio Mancino","Boca Junior",0,1,""],
+["Mario Ranucci","Frosinone",1,0,""],
+["Nikola Bialkov","Frosinone",1,0,""],
+["Marco Tempera","Frosinone",0,1,""],
+["Niccolò Palmieri","V. Brombeis",1,0,""],
+["Gaetano Laroui","Poggioreal",0,1,""],
+["Alessio Maccaroni","Poggioreal",1,0,""],
+["Samuele Tenti","V. Brombeis",1,0,""]];
 
 const giocatori=[
 [1,"Andrea Tinnirello","Capitano","2 (5ª, 6ª)","0","0","0","0","Rientro: prime presenze alla 5ª e 6ª giornata."],
 [2,"Roberto Quintiliani","Portiere","1 (2ª)","—","—","—","0","2 gol subiti."],
 [3,"Luigi Del Signore","Portiere","2 (1ª, 4ª)","—","—","—","0","9 gol subiti."],
 [4,"Simone Tinnirello","Portiere","2 (5ª, 6ª)","—","—","—","0","8 gol subiti."],
-[5,"Marco Tempera","Giocatore","4","3","0,75","0","1","Squalificato alla 3ª e 4ª giornata."],
+[5,"Marco Tempera","Giocatore","4","3","0,75","0","1 rosso",""],
 [6,"Luca Ottaviani","Giocatore / portiere","4","5","1,25","2","0","In porta alla 3ª: 2 gol subiti e 1 punto miglior portiere."],
 [7,"Andrea Folco","Giocatore","2","1","0,50","0","0",""],
 [8,"Emanuele Onori","Giocatore","4","0","0","0","0",""],
@@ -243,130 +246,86 @@ const coppaA=[
 [2,"Lions",4,3,1,1,1,5,8,"-3"],
 [3,"Boca Junior",4,3,1,1,1,8,14,"-6"],
 [4,"Frosinone",3,3,1,0,2,7,8,"-1"]];
-const coppaARisultati=[
-["1ª giornata · 2 novembre 2026",[["Boca Junior","Frosinone","5-3"],["V. Brombeis","Lions","2-3"]]],
-["2ª giornata · 25 novembre 2026",[["Lions","Boca Junior","2-2"],["Frosinone","V. Brombeis","0-3 a tavolino"]]],
-["3ª giornata · 21 dicembre 2026",[["Lions","Frosinone","0-4"],["Boca Junior","V. Brombeis","1-9"]]]];
 const coppaB=[
 [1,"Lupatelli FC",3,1,1,0,0,7,1,"+6"],
 [2,"Poggioreal",3,1,1,0,0,5,3,"+2"],
 [3,"Como",0,1,0,0,1,3,5,"-2"],
 [4,"Perden Brema",0,1,0,0,1,1,7,"-6"]];
-const coppaBRisultati=[
-["1ª giornata · 4 novembre 2026",[["Como","Poggioreal","3-5"],["Lupatelli FC","Perden Brema","7-1"]]]];
+
+const calendarioCampionato=[["lun 19 ottobre 2026", "20:00", "Como", "Poggioreal", "1ª giornata", "5-6"], ["lun 19 ottobre 2026", "21:00", "Frosinone", "Lupatelli FC", "1ª giornata", "1-4"], ["mer 21 ottobre 2026", "20:00", "Boca Junior", "Lions", "1ª giornata", "2-2"], ["mer 21 ottobre 2026", "21:00", "V. Brombeis", "Perden Brema", "1ª giornata", "5-0"], ["lun 26 ottobre 2026", "20:00", "Perden Brema", "Lions", "2ª giornata", "6-6"], ["lun 26 ottobre 2026", "21:00", "Lupatelli FC", "V. Brombeis", "2ª giornata", "3-4"], ["mer 28 ottobre 2026", "20:00", "Como", "Boca Junior", "2ª giornata", "4-1"], ["mer 28 ottobre 2026", "21:00", "Poggioreal", "Frosinone", "2ª giornata", "2-3"], ["lun 9 novembre 2026", "20:00", "Frosinone", "Perden Brema", "3ª giornata", "4-2"], ["lun 9 novembre 2026", "21:00", "Lupatelli FC", "Boca Junior", "3ª giornata", "3-2"], ["mer 11 novembre 2026", "20:00", "Lions", "Como", "3ª giornata", "5-2"], ["mer 11 novembre 2026", "21:00", "Poggioreal", "V. Brombeis", "3ª giornata", "0-5"], ["lun 16 novembre 2026", "20:00", "Perden Brema", "Poggioreal", "4ª giornata", "1-7"], ["lun 16 novembre 2026", "21:00", "Lions", "V. Brombeis", "4ª giornata", "2-4"], ["mer 18 novembre 2026", "20:00", "Boca Junior", "Frosinone", "4ª giornata", "5-11"], ["mer 18 novembre 2026", "21:00", "Lupatelli FC", "Como", "4ª giornata", "5-3"], ["lun 30 novembre 2026", "20:00", "Poggioreal", "Lupatelli FC", "5ª giornata", "5-7"], ["lun 30 novembre 2026", "21:00", "Frosinone", "Lions", "5ª giornata", "5-4"], ["mer 2 dicembre 2026", "20:00", "Boca Junior", "Perden Brema", "5ª giornata", "2-6"], ["mer 2 dicembre 2026", "21:00", "V. Brombeis", "Como", "5ª giornata", "8-2"], ["lun 14 dicembre 2026", "20:00", "Lupatelli FC", "Perden Brema", "6ª giornata", "7-1"], ["lun 14 dicembre 2026", "21:00", "Boca Junior", "V. Brombeis", "6ª giornata", "1-9"], ["mer 16 dicembre 2026", "20:00", "Frosinone", "Como", "6ª giornata", "5-4"], ["mer 16 dicembre 2026", "21:00", "Poggioreal", "Lions", "6ª giornata", "4-5"], ["lun 4 gennaio 2027", "20:00", "Poggioreal", "Boca Junior", "7ª giornata", ""], ["lun 4 gennaio 2027", "21:00", "Perden Brema", "Como", "7ª giornata", ""], ["mar 5 gennaio 2027", "20:00", "Lions", "Lupatelli FC", "7ª giornata", ""], ["mar 5 gennaio 2027", "21:00", "Frosinone", "V. Brombeis", "7ª giornata", ""], ["lun 18 gennaio 2027", "20:00", "Lions", "Boca Junior", "8ª giornata", ""], ["lun 18 gennaio 2027", "21:00", "Lupatelli FC", "Frosinone", "8ª giornata", ""], ["mer 20 gennaio 2027", "20:00", "Poggioreal", "Como", "8ª giornata", ""], ["mer 20 gennaio 2027", "21:00", "Perden Brema", "V. Brombeis", "8ª giornata", ""], ["lun 1 febbraio 2027", "20:00", "Frosinone", "Poggioreal", "9ª giornata", ""], ["lun 1 febbraio 2027", "21:00", "Boca Junior", "Como", "9ª giornata", ""], ["mer 3 febbraio 2027", "20:00", "Lions", "Perden Brema", "9ª giornata", ""], ["mer 3 febbraio 2027", "21:00", "V. Brombeis", "Lupatelli FC", "9ª giornata", ""], ["lun 15 febbraio 2027", "20:00", "Perden Brema", "Frosinone", "10ª giornata", ""], ["lun 15 febbraio 2027", "21:00", "V. Brombeis", "Poggioreal", "10ª giornata", ""], ["mer 17 febbraio 2027", "20:00", "Boca Junior", "Lupatelli FC", "10ª giornata", ""], ["mer 17 febbraio 2027", "21:00", "Como", "Lions", "10ª giornata", ""], ["lun 8 marzo 2027", "20:00", "Frosinone", "Boca Junior", "11ª giornata", ""], ["lun 8 marzo 2027", "21:00", "V. Brombeis", "Lions", "11ª giornata", ""], ["mer 10 marzo 2027", "20:00", "Poggioreal", "Perden Brema", "11ª giornata", ""], ["mer 10 marzo 2027", "21:00", "Como", "Lupatelli FC", "11ª giornata", ""], ["mar 30 marzo 2027", "20:00", "Lupatelli FC", "Poggioreal", "12ª giornata", ""], ["mar 30 marzo 2027", "21:00", "Como", "V. Brombeis", "12ª giornata", ""], ["mer 31 marzo 2027", "20:00", "Perden Brema", "Boca Junior", "12ª giornata", ""], ["mer 31 marzo 2027", "21:00", "Lions", "Frosinone", "12ª giornata", ""], ["lun 19 aprile 2027", "20:00", "Lions", "Poggioreal", "13ª giornata", ""], ["lun 19 aprile 2027", "21:00", "V. Brombeis", "Boca Junior", "13ª giornata", ""], ["mer 21 aprile 2027", "20:00", "Perden Brema", "Lupatelli FC", "13ª giornata", ""], ["mer 21 aprile 2027", "21:00", "Como", "Frosinone", "13ª giornata", ""], ["lun 3 maggio 2027", "20:00", "V. Brombeis", "Frosinone", "14ª giornata", ""], ["lun 3 maggio 2027", "21:00", "Como", "Perden Brema", "14ª giornata", ""], ["mer 5 maggio 2027", "20:00", "Boca Junior", "Poggioreal", "14ª giornata", ""], ["mer 5 maggio 2027", "21:00", "Lupatelli FC", "Lions", "14ª giornata", ""]];
+const calendarioCoppa=[["lun 2 novembre 2026", "20:00", "Boca Junior", "Frosinone", "Gruppo A · 1ª giornata", "5-3"], ["lun 2 novembre 2026", "21:00", "V. Brombeis", "Lions", "Gruppo A · 1ª giornata", "2-3"], ["mer 4 novembre 2026", "20:00", "Como", "Poggioreal", "Gruppo B · 1ª giornata", "3-5"], ["mer 4 novembre 2026", "21:00", "Lupatelli FC", "Perden Brema", "Gruppo B · 1ª giornata", "7-1"], ["lun 23 novembre 2026", "20:00", "Lupatelli FC", "Como", "Gruppo B · 2ª giornata", ""], ["lun 23 novembre 2026", "21:00", "Poggioreal", "Perden Brema", "Gruppo B · 2ª giornata", ""], ["mer 25 novembre 2026", "20:00", "Lions", "Boca Junior", "Gruppo A · 2ª giornata", "2-2"], ["mer 25 novembre 2026", "21:00", "Frosinone", "V. Brombeis", "Gruppo A · 2ª giornata", "0-3 a tavolino"], ["lun 21 dicembre 2026", "20:00", "Lions", "Frosinone", "Gruppo A · 3ª giornata", "0-4"], ["lun 21 dicembre 2026", "21:00", "Boca Junior", "V. Brombeis", "Gruppo A · 3ª giornata", "1-9"], ["mer 23 dicembre 2026", "20:00", "Perden Brema", "Como", "Gruppo B · 3ª giornata", ""], ["mer 23 dicembre 2026", "21:00", "Poggioreal", "Lupatelli FC", "Gruppo B · 3ª giornata", ""], ["lun 11 gennaio 2027", "20:00", "Poggioreal", "Como", "Gruppo B · 4ª giornata", ""], ["lun 11 gennaio 2027", "21:00", "Perden Brema", "Alex (da verificare)", "Gruppo B · 4ª giornata", ""], ["mer 13 gennaio 2027", "20:00", "Frosinone", "Boca Junior", "Gruppo A · 4ª giornata", ""], ["mer 13 gennaio 2027", "21:00", "Lions", "V. Brombeis", "Gruppo A · 4ª giornata", ""], ["lun 25 gennaio 2027", "20:00", "Boca Junior", "Lions", "Gruppo A · 5ª giornata", ""], ["lun 25 gennaio 2027", "21:00", "V. Brombeis", "Frosinone", "Gruppo A · 5ª giornata", ""], ["mer 27 gennaio 2027", "20:00", "Como", "Lupatelli FC", "Gruppo B · 5ª giornata", ""], ["mer 27 gennaio 2027", "21:00", "Perden Brema", "Poggioreal", "Gruppo B · 5ª giornata", ""], ["lun 8 febbraio 2027", "20:00", "Como", "Perden Brema", "Gruppo B · 6ª giornata", ""], ["lun 8 febbraio 2027", "21:00", "Lupatelli FC", "Poggioreal", "Gruppo B · 6ª giornata", ""], ["mer 10 febbraio 2027", "20:00", "Frosinone", "Lions", "Gruppo A · 6ª giornata", ""], ["mer 10 febbraio 2027", "21:00", "V. Brombeis", "Boca Junior", "Gruppo A · 6ª giornata", ""], ["lun 22 febbraio 2027", "20:00", "2B", "1B", "1° Coppa Champions", ""], ["lun 22 febbraio 2027", "21:00", "2A", "1A", "1° Coppa Champions", ""], ["mer 24 febbraio 2027", "20:00", "4B", "3A", "1° Coppa Europa", ""], ["mer 24 febbraio 2027", "21:00", "3B", "4A", "1° Coppa Europa", ""], ["lun 1 marzo 2027", "20:00", "4A", "4B", "2° Coppa Europa", ""], ["lun 1 marzo 2027", "21:00", "3A", "3B", "2° Coppa Europa", ""], ["mer 3 marzo 2027", "20:00", "2A", "2B", "2° Coppa Champions", ""], ["mer 3 marzo 2027", "21:00", "1B", "1A", "2° Coppa Champions", ""], ["lun 15 marzo 2027", "20:00", "1A", "2B", "3° Coppa Champions", ""], ["lun 15 marzo 2027", "21:00", "1B", "2A", "3° Coppa Champions", ""], ["mer 17 marzo 2027", "20:00", "4B", "3B", "3° Coppa Europa", ""], ["mer 17 marzo 2027", "21:00", "4A", "3A", "3° Coppa Europa", ""], ["lun 22 marzo 2027", "20:00", "3A", "4B", "4° Coppa Europa", ""], ["lun 22 marzo 2027", "21:00", "4A", "3B", "4° Coppa Europa", ""], ["mer 24 marzo 2027", "20:00", "1B", "2B", "4° Coppa Champions", ""], ["mer 24 marzo 2027", "21:00", "1A", "2A", "4° Coppa Champions", ""], ["lun 5 aprile 2027", "20:00", "2B", "2A", "5° Coppa Champions", ""], ["lun 5 aprile 2027", "21:00", "1A", "1B", "5° Coppa Champions", ""], ["mer 7 aprile 2027", "20:00", "4B", "4A", "5° Coppa Europa", ""], ["mer 7 aprile 2027", "21:00", "3B", "3A", "5° Coppa Europa", ""], ["lun 12 aprile 2027", "20:00", "3B", "4B", "6° Coppa Europa", ""], ["lun 12 aprile 2027", "21:00", "3A", "4A", "6° Coppa Europa", ""], ["mer 14 aprile 2027", "20:00", "2B", "1A", "6° Coppa Champions", ""], ["mer 14 aprile 2027", "21:00", "2A", "1B", "6° Coppa Champions", ""], ["lun 26 aprile 2027", "20:00", "3° Champions", "4° Europa", "Semifinale Conference andata", ""], ["lun 26 aprile 2027", "21:00", "3° Europa", "4° Champions", "Semifinale Conference andata", ""], ["mer 28 aprile 2027", "20:00", "4° Europa", "3° Champions", "Semifinale Conference ritorno", ""], ["mer 28 aprile 2027", "21:00", "4° Champions", "3° Europa", "Semifinale Conference ritorno", ""], ["lun 10 maggio 2027", "20:00", "Da definire", "Da definire", "Finale Conference", ""], ["lun 10 maggio 2027", "21:00", "Da definire", "Da definire", "Finale Europa", ""], ["mer 12 maggio 2027", "20:00", "Da definire", "Da definire", "Finale Champions", ""]];
+
 /* ---------- RENDER ---------- */
 function standingsTable(rows){
   let h='<div class="card scrollx"><table><thead><tr><th class="l">#</th><th class="l">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>DR</th></tr></thead><tbody>';
-  for(const r of rows){
-    h+='<tr'+(r[1]===ME?' class="me"':"")+'><td class="l pos">'+r[0]+'</td><td class="l">'+esc(r[1])+'</td><td class="pts">'+r[2]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td><td>"+r[5]+"</td><td>"+r[6]+"</td><td>"+r[7]+"</td><td>"+r[8]+"</td><td>"+r[9]+"</td></tr>";
-  }
+  for(const r of rows) h+='<tr'+(r[1]===ME?' class="me"':"")+'><td class="l pos">'+r[0]+'</td><td class="l">'+esc(r[1])+'</td><td class="pts">'+r[2]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td><td>"+r[5]+"</td><td>"+r[6]+"</td><td>"+r[7]+"</td><td>"+r[8]+"</td><td>"+r[9]+"</td></tr>";
   return h+"</tbody></table></div>";
 }
-function matchList(groups){
-  let h="";
-  for(const [g,ms] of groups){
-    h+='<div class="giornata">'+esc(g)+'</div><div class="card">';
-    for(const m of ms) h+='<div class="match"><span class="teams">'+team(m[0])+" – "+team(m[1])+'</span><span class="score">'+esc(m[2])+"</span></div>";
-    h+="</div>";
-  }
+function rankTable(head,rows){return '<div class="card scrollx"><table><thead><tr>'+head+"</tr></thead><tbody>"+rows+"</tbody></table></div>"}
+const TEAMS=["V. Brombeis","Lupatelli FC","Frosinone","Lions","Poggioreal","Perden Brema","Como","Boca Junior"];
+function calendarSection(matches,filter,nextIdx){
+  let h='<select class="filter" data-filter aria-label="Filtra per squadra"><option value="">Tutte le squadre</option>';
+  for(const t of TEAMS) h+='<option value="'+esc(t)+'"'+(t===filter?" selected":"")+">"+esc(t)+"</option>";
+  h+="</select>";
+  let lastLabel=null,open=false,count=0;
+  matches.forEach((m,i)=>{
+    if(filter&&m[2]!==filter&&m[3]!==filter)return;
+    count++;
+    if(m[4]!==lastLabel){if(open)h+="</div>";h+='<div class="giornata">'+esc(m[4])+'</div><div class="card">';open=true;lastLabel=m[4]}
+    const isMe=m[2]===ME||m[3]===ME, isNext=i===nextIdx;
+    h+='<div class="cal-match'+(isMe?" me-match":"")+(isNext?" next-match":"")+'"><div class="when"><b>'+esc(m[0])+"</b>ore "+esc(m[1])+'</div><div class="teams">'+(isNext?'<span class="next-tag">Prossima partita</span>':"")+team(m[2])+" – "+team(m[3])+"</div>"+(m[5]?'<span class="score">'+esc(m[5])+'</span>':'<span class="vs">da giocare</span>')+"</div>";
+  });
+  if(open)h+="</div>";
+  if(!count)h+='<div class="empty"><b>Nessuna partita</b>Nessuna gara per questa squadra in questa competizione.</div>';
   return h;
 }
-function rankTable(head,rows){
-  let h='<div class="card scrollx"><table><thead><tr>'+head+"</tr></thead><tbody>"+rows+"</tbody></table></div>";
-  return h;
-}
-
-const sections={};
-sections["Classifica"]="<h2>Classifica</h2><p class='note'>Campionato dopo 6 giornate. Frosinone 3° a 15 punti, a pari punti con i Lupatelli FC.</p>"+standingsTable(classifica);
-
-(function(){
-  const n=prossime[0];
-  let h="<h2>Prossime partite</h2><p class='note'>Tutte le prossime gare del Frosinone da calendario ufficiale, campionato e coppa.</p>";
-  h+='<div class="next"><span class="lbl">Prossima partita</span><b class="big">'+team(n[2])+" – "+team(n[3])+"</b><span>"+esc(n[0])+" · ore "+esc(n[1])+" · "+esc(n[4])+"</span></div>";
-  h+='<div class="card">';
-  for(const f of prossime){
-    h+='<div class="fixture"><div class="when"><b>'+esc(f[0])+'</b><span>ore '+esc(f[1])+'</span></div><div class="what"><b>'+team(f[2])+" – "+team(f[3])+'</b><br><span class="tag '+f[5]+'">'+esc(f[4])+"</span></div></div>";
-  }
-  h+="</div><p class='note'>A seguire le fasi finali di coppa (Champions / Europa / Conference) da febbraio a maggio, con incroci da definire in base ai gironi.</p>";
-  sections["Prossime partite"]=h;
-})();
-
-sections["Risultati"]="<h2>Risultati</h2><p class='note'>Campionato, giornate 1-6. Percorso Frosinone: sconfitta all'esordio, poi cinque vittorie di fila.</p>"+matchList(risultati);
-
-(function(){
+function nextIndex(matches){for(let i=0;i<matches.length;i++){const m=matches[i];if(!m[5]&&(m[2]===ME||m[3]===ME))return i}return -1}
+function cardsText(y,r){const p=[];if(y)p.push(y+" giall"+(y===1?"o":"i"));if(r)p.push(r+" ross"+(r===1?"o":"i"));return p.length?p.join(", "):"—"}
+const S={campionato:{},coppa:{}};
+S.campionato["Calendario"]=f=>"<h2>Calendario campionato</h2><p class='note'>Classifica dopo 6 giornate e calendario completo: risultati per le partite giocate, prossime gare senza risultato. Filtra per squadra per vedere solo le sue partite.</p>"+standingsTable(classifica)+calendarSection(calendarioCampionato,f,nextIndex(calendarioCampionato));
+S.coppa["Calendario"]=f=>"<h2>Calendario coppa</h2><p class='note'>Gruppo A completo dopo 3 giornate. Gruppo B: dati ufficiali solo dopo la 1ª giornata, gli altri risultati sono in aggiornamento. A seguire fasi finali Champions, Europa e Conference.</p><h3>Gruppo A</h3>"+standingsTable(coppaA)+"<h3>Gruppo B — dati parziali</h3>"+standingsTable(coppaB)+calendarSection(calendarioCoppa,f,nextIndex(calendarioCoppa));
+S.campionato["Marcatori"]=()=>{
   let rows="",pos=0,prev=null;
-  marcatori.forEach((m,i)=>{
-    if(m[0]!==prev){pos=i+1;prev=m[0]}
-    rows+='<tr'+(m[2]===ME?' class="me"':"")+'><td class="l pos">'+pos+'</td><td class="l">'+esc(m[1])+'</td><td class="l">'+esc(m[2])+'</td><td class="pts">'+m[0]+"</td><td>"+(m[3]?'<span class="amm">'+m[3]+" amm.</span>":"—")+"</td></tr>";
-  });
-  sections["Marcatori"]="<h2>Classifica marcatori</h2><p class='note'>Aggiornata alla 6ª giornata. Mario Ranucci è 3° con 9 gol in 4 presenze.</p>"+
-    rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Gol</th><th>Ammonizioni</th>',rows);
-})();
-
-(function(){
-  let rows="";
-  portieri.forEach((p,i)=>{
-    rows+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td><td>"+p[3]+"</td></tr>";
-  });
-  let h="<h2>Miglior portiere</h2><p class='note'>Punti miglior portiere e gol subiti, alla 6ª giornata.</p>"+
-    rankTable('<th class="l">#</th><th class="l">Portiere</th><th class="l">Squadra</th><th>Punti</th><th>Gol subiti</th>',rows);
-  let r2="";
-  migliorGiocatore.forEach((p,i)=>{
-    r2+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td></tr>";
-  });
-  h+="<h3>Miglior giocatore</h3><p class='note'>Punti totali alla 6ª giornata.</p>"+
-    rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Punti</th>',r2);
-  sections["Portieri"]=h;
-})();
-
-(function(){
-  let rows="";
-  disciplina.forEach(d=>{
-    rows+='<tr'+(d[1]===ME?' class="me"':"")+'><td class="l">'+esc(d[0])+'</td><td class="l">'+esc(d[1])+'</td><td class="amm">'+d[2]+"</td><td class='l'>"+esc(d[3]||"—")+"</td></tr>";
-  });
-  sections["Disciplina"]="<h2>Situazione disciplinare</h2><p class='note'>Ammonizioni totali alla 6ª giornata, dai fogli dell'organizzatore.</p>"+
-    rankTable('<th class="l">Giocatore</th><th class="l">Squadra</th><th>Ammonizioni</th><th class="l">Note</th>',rows);
-})();
-
-(function(){
-  let h="<h2>Giocatori Frosinone</h2><p class='note'>Schede dei 17 giocatori. Presenze registrate nei fogli dell'organizzatore alla 6ª giornata; media gol per presenza.</p><div class='grid'>";
+  marcatori.forEach((m,i)=>{if(m[0]!==prev){pos=i+1;prev=m[0]}
+    rows+='<tr'+(m[2]===ME?' class="me"':"")+'><td class="l pos">'+pos+'</td><td class="l">'+esc(m[1])+'</td><td class="l">'+esc(m[2])+'</td><td class="pts">'+m[0]+"</td><td>"+(m[4]?'<span class="esp">'+m[4]+" esp.</span>":(m[3]?'<span class="amm">'+m[3]+" amm.</span>":"—"))+"</td></tr>"});
+  return "<h2>Classifica marcatori</h2><p class='note'>Campionato, aggiornata alla 6ª giornata. Mario Ranucci è 3° con 9 gol in 4 presenze.</p>"+rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Gol</th><th>Cartellini</th>',rows)};
+S.campionato["Portieri"]=()=>{
+  let rows="";portieri.forEach((p,i)=>{rows+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td><td>"+p[3]+"</td></tr>"});
+  let h="<h2>Miglior portiere</h2><p class='note'>Campionato: punti miglior portiere e gol subiti alla 6ª giornata.</p>"+rankTable('<th class="l">#</th><th class="l">Portiere</th><th class="l">Squadra</th><th>Punti</th><th>Gol subiti</th>',rows);
+  let r2="";migliorGiocatore.forEach((p,i)=>{r2+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td></tr>"});
+  return h+"<h3>Miglior giocatore</h3><p class='note'>Punti totali alla 6ª giornata.</p>"+rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Punti</th>',r2)};
+S.campionato["Disciplina"]=()=>{
+  let rows="";disciplina.forEach(d=>{rows+='<tr'+(d[1]===ME?' class="me"':"")+'><td class="l">'+esc(d[0])+'</td><td class="l">'+esc(d[1])+'</td><td>'+d[2]+'</td><td class="'+(d[3]?"esp":"")+'">'+d[3]+"</td></tr>"});
+  return "<h2>Situazione disciplinare</h2><p class='note'>Campionato, alla 6ª giornata. Marco Tempera, Gaetano Laroui e Antonio Mancino sono stati espulsi: per loro cartellino rosso.</p>"+rankTable('<th class="l">Giocatore</th><th class="l">Squadra</th><th>Gialli</th><th>Rossi</th>',rows)};
+S.campionato["Giocatori"]=()=>{
+  let h="<h2>Giocatori Frosinone</h2><p class='note'>Statistiche di campionato alla 6ª giornata. Presenze registrate nei fogli dell'organizzatore; media gol per presenza.</p><div class='grid'>";
   for(const g of giocatori){
-    h+='<div class="player"><div class="top"><span class="num">'+g[0]+'</span><div><div class="name">'+esc(g[1])+'</div><div class="role">'+esc(g[2])+"</div></div></div>"+
-      "<dl><div><dt>Presenze</dt><dd>"+esc(g[3])+"</dd></div><div><dt>Gol</dt><dd>"+esc(g[4])+"</dd></div><div><dt>Media gol</dt><dd>"+esc(g[5])+"</dd></div><div><dt>Punti MVP</dt><dd>"+esc(g[6])+"</dd></div></dl>"+
-      (g[8]?'<p class="pnote">'+esc(g[8])+" Ammonizioni: "+esc(g[7])+".</p>":'<p class="pnote">Ammonizioni: '+esc(g[7])+".</p>")+"</div>";
-  }
-  sections["Giocatori"]=h+"</div>";
-})();
-
-(function(){
-  let h="<h2>Rose</h2><p class='note'>Tutte le 8 squadre del campionato. (C) capitano, (P) portiere.</p>";
-  for(const [name,players] of rose){
-    h+='<div class="rose-team'+(name===ME?" me":"")+'"><h4>'+esc(name)+' <span class="cnt">· '+players.length+" giocatori</span></h4><p>"+players.map(esc).join(" · ")+"</p></div>";
-  }
-  sections["Rose"]=h;
-})();
-
-sections["Coppa"]="<h2>Coppa</h2><p class='note'>Competizione parallela al campionato: due gironi da 4, andata e ritorno, poi fasi finali.</p>"+
-  "<h3>Gruppo A — classifica dopo 3 giornate</h3>"+standingsTable(coppaA)+
-  "<p class='note'>Frosinone 4° con 3 punti: sconfitta 3-5 col Boca Junior, 0-3 a tavolino col V. Brombeis e vittoria 4-0 in casa dei Lions il 21 dicembre 2026.</p>"+
-  matchList(coppaARisultati)+
-  "<h3>Gruppo B — dati parziali</h3><p class='note'>Dati ufficiali disponibili solo dopo la 1ª giornata: classifica e risultati successivi non ancora ricevuti.</p>"+
-  standingsTable(coppaB)+matchList(coppaBRisultati);
-
-const order=["Classifica","Prossime partite","Risultati","Marcatori","Portieri","Disciplina","Giocatori","Rose","Coppa"];
-const tabs=document.getElementById("tabs"),main=document.getElementById("main");
-order.forEach((name,i)=>{
-  const b=document.createElement("button");b.textContent=name;b.type="button";
-  const s=document.createElement("section");s.innerHTML=sections[name];
-  if(i===0){b.classList.add("on");s.classList.add("on")}
-  b.addEventListener("click",()=>{
-    tabs.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
-    main.querySelectorAll("section").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on");s.classList.add("on");
-    window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"});
-  });
-  tabs.appendChild(b);main.appendChild(s);
-});
+    const card=g[7]==="1 rosso"?'<span class="esp">1 rosso</span>':esc(g[7]);
+    h+='<div class="player"><div class="top"><span class="num">'+g[0]+'</span><div><div class="name">'+esc(g[1])+'</div><div class="role">'+esc(g[2])+"</div></div></div><dl><div><dt>Presenze</dt><dd>"+esc(g[3])+"</dd></div><div><dt>Gol</dt><dd>"+esc(g[4])+"</dd></div><div><dt>Media gol</dt><dd>"+esc(g[5])+"</dd></div><div><dt>Punti MVP</dt><dd>"+esc(g[6])+'</dd></div></dl><p class="pnote">'+(g[8]?esc(g[8])+" ":"")+"Cartellini: "+card+".</p></div>"}
+  return h+"</div>"};
+function roseSection(){let h="<h2>Rose</h2><p class='note'>Tutte le 8 squadre. (C) capitano, (P) portiere.</p>";
+  for(const [name,players] of rose)h+='<div class="rose-team'+(name===ME?" me":"")+'"><h4>'+esc(name)+' <span class="cnt">· '+players.length+" giocatori</span></h4><p>"+players.map(esc).join(" · ")+"</p></div>";
+  return h}
+S.campionato["Rose"]=roseSection;S.coppa["Rose"]=roseSection;
+const updating=(title,extra)=>"<h2>"+title+"</h2><div class='empty'><b>Dati in aggiornamento</b>"+extra+"</div>";
+S.coppa["Marcatori"]=()=>updating("Classifica marcatori — Coppa","La classifica marcatori di coppa sarà pubblicata appena l'organizzatore fornirà i dati completi dei gironi.");
+S.coppa["Portieri"]=()=>updating("Miglior portiere — Coppa","Le classifiche miglior portiere e miglior giocatore di coppa saranno pubblicate appena l'organizzatore fornirà i dati completi dei gironi.");
+S.coppa["Disciplina"]=()=>updating("Situazione disciplinare — Coppa","La situazione disciplinare di coppa sarà pubblicata appena l'organizzatore fornirà i dati completi dei gironi.");
+S.coppa["Giocatori"]=()=>"<h2>Giocatori Frosinone — Coppa</h2><p class='note'>Gruppo A dopo 3 giornate: Frosinone 4° con 3 punti, 7 gol fatti e 8 subiti. Sconfitta 3-5 col Boca Junior, 0-3 a tavolino col V. Brombeis, vittoria 4-0 in casa dei Lions il 21 dicembre 2026.</p><div class='empty'><b>Statistiche individuali in aggiornamento</b>Presenze, gol e cartellini dei singoli giocatori in coppa saranno pubblicati appena l'organizzatore fornirà i dati completi.</div>";
+const ORDER=["Calendario","Marcatori","Portieri","Disciplina","Giocatori","Rose"];
+let macro="campionato",section="Calendario";const filters={campionato:"",coppa:""};
+const macroEl=document.getElementById("macro"),tabs=document.getElementById("tabs"),main=document.getElementById("main");
+function draw(){
+  macroEl.innerHTML="";tabs.innerHTML="";
+  for(const m of ["campionato","coppa"]){const b=document.createElement("button");b.type="button";b.textContent=m;b.className=m===macro?"on":"";
+    b.addEventListener("click",()=>{macro=m;draw()});macroEl.appendChild(b)}
+  for(const name of ORDER){const b=document.createElement("button");b.type="button";b.textContent=name;b.className=name===section?"on":"";
+    b.addEventListener("click",()=>{section=name;draw();window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"})});tabs.appendChild(b)}
+  main.innerHTML='<section class="on">'+S[macro][section](filters[macro])+"</section>";
+  const sel=main.querySelector("[data-filter]");
+  if(sel)sel.addEventListener("change",()=>{filters[macro]=sel.value;draw()});
+}
+draw();
 </script>
 </body>
 </html>
