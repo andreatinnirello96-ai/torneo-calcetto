@@ -162,7 +162,7 @@ const marcatori=[
 [3,"Manuele Battiata","Frosinone",0,0],[3,"Cristian Maccioni","Boca Junior",1,0],[3,"Niccolò Palmieri","V. Brombeis",1,0],
 [3,"Marco Tempera","Frosinone",0,1],
 [2,"Daniele Cristiani","Perden Brema",0,0],[2,"Flavio Pelella","Lupatelli FC",0,0],[2,"Davide Ussia","Perden Brema",0,0],
-[2,"Samuele Pasquarelli","V. Brombeis",0,0],[2,"Devis Torcasso","Boca Junior",0,0],[2,"Matteo Onorati","Lupatelli FC",0,0],
+[2,"Samuele Pasquarelli","V. Brombeis",0,0],[2,"Devis Torcasso","Boca Junior",1,0],[2,"Matteo Onorati","Lupatelli FC",0,0],
 [2,"Gabriel Garzia","Poggioreal",0,0],[2,"Luca Banovni","Poggioreal",0,0],[2,"Nikola Bialkov","Frosinone",1,0],
 [2,"Antonio Mancino","Boca Junior",0,1],
 [1,"Andrea Andreoni","Como",0,0],[1,"Dylan Bende","Poggioreal",0,0],[1,"Francesco Braghini","Lions",0,0],
@@ -171,7 +171,7 @@ const marcatori=[
 [1,"Andrea Folco","Frosinone",0,0],[1,"Fabio Iacovacci","Como",0,0],[1,"Riccardo Angiolillo","Como",0,0],
 [1,"Luca Rascalla","Boca Junior",0,0],[1,"Giovanni Cappuccin","Perden Brema",0,0],[1,"Daniele Petrivelli","Perden Brema",0,0],
 [1,"Manuel Ciampini","Perden Brema",0,0],[1,"Carlo Palladino","Perden Brema",0,0],[1,"Musso Montarif","Boca Junior",0,0],
-[1,"Walter Martelli","Como",0,0],[1,"Francesco Cianci","Boca Junior",1,0]];
+[1,"Walter Martelli","Como",0,0],[1,"Francesco Cianci","Boca Junior",0,1]];
 
 const portieri=[
 ["Biagio Agrello","Lions",4,15],["Alessandro Cucci","Lupatelli FC",3,19],
@@ -197,34 +197,36 @@ const migliorGiocatore=[
 ["Stefano Tofani","Perden Brema",1],["Fabrizio Presta","Perden Brema",1],
 ["Manuele Battiata","Frosinone",1]];
 
-const disciplina=[
-["Davide Pascarella","Boca Junior",2,0,""],
-["Valentino Borsa","Perden Brema",2,0,""],
-["Cristian Maccioni","Boca Junior",1,0,""],
-["Devis Torcasso","Boca Junior",1,0,""],
-["Francesco Cianci","Boca Junior",1,0,""],
-["Antonio Mancino","Boca Junior",0,1,""],
-["Mario Ranucci","Frosinone",1,0,""],
-["Nikola Bialkov","Frosinone",1,0,""],
-["Marco Tempera","Frosinone",0,1,""],
-["Niccolò Palmieri","V. Brombeis",1,0,""],
-["Gaetano Laroui","Poggioreal",0,1,""],
-["Alessio Maccaroni","Poggioreal",1,0,""],
-["Samuele Tenti","V. Brombeis",1,0,""]];
+/* Disciplina campionato alla 6ª giornata (documento organizzatore: punti gialli = ammonizioni, punti rossi = espulsioni) */
+const espulsioni=[
+["Marco Tempera","Frosinone","2ª"],
+["Gaetano Laroui","Poggioreal","2ª"],
+["Antonio Mancino","Boca Junior","3ª"],
+["Francesco Cianci","Boca Junior","4ª"]];
+const ammonizioni=[
+["Davide Pascarella","Boca Junior",2,"2ª, 5ª"],
+["Valentino Borsa","Perden Brema",2,"2ª, 3ª"],
+["Alessio Maccaroni","Poggioreal",1,"1ª"],
+["Nikola Bialkov","Frosinone",1,"3ª"],
+["Cristian Maccioni","Boca Junior",1,"4ª"],
+["Devis Torcasso","Boca Junior",1,"4ª"],
+["Mario Ranucci","Frosinone",1,"4ª"],
+["Niccolò Palmieri","V. Brombeis",1,"4ª"],
+["Samuele Tenti","V. Brombeis",1,"5ª"]];
 
 const giocatori=[
 [1,"Andrea Tinnirello","Capitano","2 (5ª, 6ª)","0","0","0","0","Rientro: prime presenze alla 5ª e 6ª giornata."],
 [2,"Roberto Quintiliani","Portiere","1 (2ª)","—","—","—","0","2 gol subiti."],
 [3,"Luigi Del Signore","Portiere","2 (1ª, 4ª)","—","—","—","0","9 gol subiti."],
 [4,"Simone Tinnirello","Portiere","2 (5ª, 6ª)","—","—","—","0","8 gol subiti."],
-[5,"Marco Tempera","Giocatore","4","3","0,75","0","1 rosso",""],
+[5,"Marco Tempera","Giocatore","4","3","0,75","0","0 ammonizioni, 1 espulsione (2ª giornata)",""],
 [6,"Luca Ottaviani","Giocatore / portiere","4","5","1,25","2","0","In porta alla 3ª: 2 gol subiti e 1 punto miglior portiere."],
 [7,"Andrea Folco","Giocatore","2","1","0,50","0","0",""],
 [8,"Emanuele Onori","Giocatore","4","0","0","0","0",""],
 [9,"Giuseppe Andreacchio","Giocatore","4","3","0,75","0","0",""],
-[10,"Nikola Bialkov","Giocatore","6","2","0,33","0","1","Sempre presente."],
+[10,"Nikola Bialkov","Giocatore","6","2","0,33","0","1 ammonizione","Sempre presente."],
 [11,"Cristian Carelli","Giocatore","1","0","0","0","0",""],
-[12,"Mario Ranucci","Giocatore","4","9","2,25","2","1","Capocannoniere della squadra, 3° nella classifica marcatori."],
+[12,"Mario Ranucci","Giocatore","4","9","2,25","2","1 ammonizione","Capocannoniere della squadra, 3° nella classifica marcatori."],
 [13,"Mario Pascarella","Giocatore","2","3","1,50","0","0",""],
 [14,"Francesco Renga","Giocatore","1","0","0","0","0",""],
 [15,"Giovanni Tofani","Giocatore","2","0","0","0","0",""],
@@ -295,16 +297,23 @@ S.campionato["Portieri"]=()=>{
   let r2="";migliorGiocatore.forEach((p,i)=>{r2+='<tr'+(p[1]===ME?' class="me"':"")+'><td class="l pos">'+(i+1)+'</td><td class="l">'+esc(p[0])+'</td><td class="l">'+esc(p[1])+'</td><td class="pts">'+p[2]+"</td></tr>"});
   return h+"<h3>Miglior giocatore</h3><p class='note'>Punti totali alla 6ª giornata.</p>"+rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Punti</th>',r2)};
 S.campionato["Disciplina"]=()=>{
-  let rows="";disciplina.forEach(d=>{rows+='<tr'+(d[1]===ME?' class="me"':"")+'><td class="l">'+esc(d[0])+'</td><td class="l">'+esc(d[1])+'</td><td>'+d[2]+'</td><td class="'+(d[3]?"esp":"")+'">'+d[3]+"</td></tr>"});
-  return "<h2>Situazione disciplinare</h2><p class='note'>Campionato, alla 6ª giornata. Marco Tempera, Gaetano Laroui e Antonio Mancino sono stati espulsi: per loro cartellino rosso.</p>"+rankTable('<th class="l">Giocatore</th><th class="l">Squadra</th><th>Gialli</th><th>Rossi</th>',rows)};
+  let er="";espulsioni.forEach(d=>{er+='<tr'+(d[1]===ME?' class="me"':"")+'><td class="l">'+esc(d[0])+'</td><td class="l">'+esc(d[1])+'</td><td class="esp">1</td><td>'+esc(d[2])+" giornata</td></tr>"});
+  let ar="";ammonizioni.forEach(d=>{ar+='<tr'+(d[1]===ME?' class="me"':"")+'><td class="l">'+esc(d[0])+'</td><td class="l">'+esc(d[1])+'</td><td class="amm">'+d[2]+"</td><td>"+esc(d[3])+" giornata</td></tr>"});
+  return "<h2>Situazione disciplinare</h2><p class='note'>Campionato, alla 6ª giornata, dal documento dell'organizzatore: punti gialli = ammonizioni, punti rossi = espulsioni.</p>"
+    +"<h3>Espulsioni</h3>"+rankTable('<th class="l">Giocatore</th><th class="l">Squadra</th><th>Espulsioni</th><th>Giornata</th>',er)
+    +"<h3>Ammonizioni</h3>"+rankTable('<th class="l">Giocatore</th><th class="l">Squadra</th><th>Totale</th><th>Giornate</th>',ar)};
 S.campionato["Giocatori"]=()=>{
   let h="<h2>Giocatori Frosinone</h2><p class='note'>Statistiche di campionato alla 6ª giornata. Presenze registrate nei fogli dell'organizzatore; media gol per presenza.</p><div class='grid'>";
   for(const g of giocatori){
-    const card=g[7]==="1 rosso"?'<span class="esp">1 rosso</span>':esc(g[7]);
+    const card=g[7].includes("espulsione")?'<span class="esp">'+esc(g[7])+"</span>":(g[7].includes("ammonizione")?'<span class="amm">'+esc(g[7])+"</span>":esc(g[7]));
     h+='<div class="player"><div class="top"><span class="num">'+g[0]+'</span><div><div class="name">'+esc(g[1])+'</div><div class="role">'+esc(g[2])+"</div></div></div><dl><div><dt>Presenze</dt><dd>"+esc(g[3])+"</dd></div><div><dt>Gol</dt><dd>"+esc(g[4])+"</dd></div><div><dt>Media gol</dt><dd>"+esc(g[5])+"</dd></div><div><dt>Punti MVP</dt><dd>"+esc(g[6])+'</dd></div></dl><p class="pnote">'+(g[8]?esc(g[8])+" ":"")+"Cartellini: "+card+".</p></div>"}
   return h+"</div>"};
-function roseSection(){let h="<h2>Rose</h2><p class='note'>Tutte le 8 squadre. (C) capitano, (P) portiere.</p>";
-  for(const [name,players] of rose)h+='<div class="rose-team'+(name===ME?" me":"")+'"><h4>'+esc(name)+' <span class="cnt">· '+players.length+" giocatori</span></h4><p>"+players.map(esc).join(" · ")+"</p></div>";
+function roseSection(){let h="<h2>Rose</h2><p class='note'>Tutte le 8 squadre. (C) capitano, (P) portiere. Cartellini di campionato alla 6ª giornata indicati accanto al nome.</p>";
+  const cardMark={};
+  espulsioni.forEach(d=>cardMark[d[0]]='<span class="esp"> (1 esp.)</span>');
+  ammonizioni.forEach(d=>cardMark[d[0]]='<span class="amm"> ('+d[2]+" amm.)</span>");
+  const mark=n=>{const base=n.replace(/ \([CP]\)$/,"");return esc(n)+(cardMark[base]||"")};
+  for(const [name,players] of rose)h+='<div class="rose-team'+(name===ME?" me":"")+'"><h4>'+esc(name)+' <span class="cnt">· '+players.length+" giocatori</span></h4><p>"+players.map(mark).join(" · ")+"</p></div>";
   return h}
 S.campionato["Rose"]=roseSection;S.coppa["Rose"]=roseSection;
 const updating=(title,extra)=>"<h2>"+title+"</h2><div class='empty'><b>Dati in aggiornamento</b>"+extra+"</div>";
