@@ -74,7 +74,7 @@ tr.me td.l{color:var(--gold2)}
 .player .num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--card2);border:2px solid var(--gold);color:var(--gold2);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
 .player .name{font-weight:800;font-size:1.02rem;line-height:1.25}
 .player .role{color:var(--mut);font-size:.82rem}
-.player dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.player dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;text-align:center}
 .player dt{color:var(--mut);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
 .player dd{font-weight:800;font-size:1.05rem}
 .player .pnote{color:var(--mut);font-size:.85rem;margin-top:10px}
@@ -292,10 +292,15 @@ function standingsTable(rows){
 }
 function rankTable(head,rows){return '<div class="card scrollx"><table><thead><tr>'+head+"</tr></thead><tbody>"+rows+"</tbody></table></div>"}
 const TEAMS=["V. Brombeis","Lupatelli FC","Frosinone","Lions","Poggioreal","Perden Brema","Como","Boca Junior"];
-function teamFilter(filter){
-  let h='<select class="filter" data-filter aria-label="Filtra per squadra"><option value="">Tutte le squadre</option>';
+function teamFilter(filter,includeAll=true){
+  let h='<select class="filter" data-filter aria-label="Filtra per squadra">'+(includeAll?'<option value="">Tutte le squadre</option>':"");
   for(const t of TEAMS) h+='<option value="'+esc(t)+'"'+(t===filter?" selected":"")+">"+esc(t)+"</option>";
   return h+"</select>";
+}
+function goalShare(goals,teamName){
+  const row=classifica.find(r=>r[1]===teamName);
+  if(!row||typeof goals!=="number"||!row[7])return "—";
+  return (goals/row[7]*100).toFixed(1).replace(".",",")+"%";
 }
 function calendarSection(matches,filter,nextIdx){
   let h=teamFilter(filter);
@@ -342,51 +347,52 @@ S.campionato["Disciplina"]=f=>{
     +"<h3>Espulsioni</h3><div class='disc-card'>"+(er||'<div class="disc-empty">Nessuna espulsione'+(f?" per il "+esc(f):"")+".</div>")+"</div>"
     +"<h3>Ammonizioni</h3><div class='disc-card'>"+(ar||'<div class="disc-empty">Nessuna ammonizione'+(f?" per il "+esc(f):"")+".</div>")+"</div>"};
 S.campionato["Giocatori"]=f=>{
-  if(f&&f!==ME){
-    const roster=(rose.find(r=>r[0]===f)||[f,[]])[1];
-    let h="<h2>Giocatori "+esc(f)+"</h2><p class='note'>Statistiche di campionato alla 6ª giornata dai fogli dell'organizzatore: gol, punti miglior giocatore e cartellini. Le presenze dettagliate sono disponibili solo per il Frosinone.</p>"+teamFilter(f)+"<div class='grid'>";
+  const sel=f||ME;
+  if(sel!==ME){
+    const roster=(rose.find(r=>r[0]===sel)||[sel,[]])[1];
+    const teamGoals=(classifica.find(r=>r[1]===sel)||[])[7];
+    let h="<h2>Giocatori "+esc(sel)+"</h2><p class='note'>Statistiche di campionato alla 6ª giornata: gol, percentuale sui "+teamGoals+" gol della squadra, punti miglior giocatore e cartellini. La media gol è n/d perché le presenze dettagliate sono disponibili solo per il Frosinone.</p>"+teamFilter(sel,false)+"<div class='grid'>";
     for(const raw of roster){
       const name=raw.replace(/ \([CP]\)$/,"");
       const role=raw.endsWith("(C)")?"Capitano":(raw.endsWith("(P)")?"Portiere":"Giocatore");
-      const goals=(marcatori.find(m=>m[1]===name&&m[2]===f)||[0])[0];
-      const mvp=(migliorGiocatore.find(p=>p[0]===name&&p[1]===f)||[null,null,0])[2];
-      const keeper=portieri.find(p=>p[0]===name&&p[1]===f);
-      const exp=espulsioni.some(d=>d[0]===name&&d[1]===f);
-      const amm=(ammonizioni.find(d=>d[0]===name&&d[1]===f)||[null,null,0])[2];
+      const goals=(marcatori.find(m=>m[1]===name&&m[2]===sel)||[0])[0];
+      const mvp=(migliorGiocatore.find(p=>p[0]===name&&p[1]===sel)||[null,null,0])[2];
+      const keeper=portieri.find(p=>p[0]===name&&p[1]===sel);
+      const exp=espulsioni.some(d=>d[0]===name&&d[1]===sel);
+      const amm=(ammonizioni.find(d=>d[0]===name&&d[1]===sel)||[null,null,0])[2];
       const card=exp?'<span class="esp">1 espulsione</span>':(amm?'<span class="amm">'+amm+" ammonizion"+(amm===1?"e":"i")+"</span>":"0");
       const initials=name.split(" ").map(x=>x[0]).slice(0,2).join("");
-      h+='<div class="player"><div class="top"><span class="num">'+esc(initials)+'</span><div><div class="name">'+esc(name)+'</div><div class="role">'+role+"</div></div></div><dl><div><dt>Gol</dt><dd>"+goals+"</dd></div><div><dt>Punti MVP</dt><dd>"+mvp+"</dd></div><div><dt>Punti portiere</dt><dd>"+(keeper?keeper[2]:"—")+"</dd></div><div><dt>Gol subiti</dt><dd>"+(keeper?keeper[3]:"—")+'</dd></div></dl><p class="pnote">Cartellini: '+card+".</p></div>"}
+      h+='<div class="player"><div class="top"><span class="num">'+esc(initials)+'</span><div><div class="name">'+esc(name)+'</div><div class="role">'+role+"</div></div></div><dl><div><dt>Gol</dt><dd>"+goals+"</dd></div><div><dt>Media gol</dt><dd>n/d</dd></div><div><dt>% gol squadra</dt><dd>"+goalShare(goals,sel)+"</dd></div><div><dt>Punti MVP</dt><dd>"+mvp+"</dd></div><div><dt>Punti portiere</dt><dd>"+(keeper?keeper[2]:"—")+"</dd></div><div><dt>Gol subiti</dt><dd>"+(keeper?keeper[3]:"—")+'</dd></div></dl><p class="pnote">Cartellini: '+card+".</p></div>"}
     return h+"</div>";
   }
-  let h="<h2>Giocatori Frosinone</h2><p class='note'>Statistiche di campionato alla 6ª giornata. Presenze registrate nei fogli dell'organizzatore; media gol per presenza. Usa il filtro per vedere i giocatori di un'altra squadra.</p>"+teamFilter(f)+"<div class='grid'>";
+  let h="<h2>Giocatori Frosinone</h2><p class='note'>Statistiche di campionato alla 6ª giornata: presenze, gol, media gol per presenza e percentuale sui 29 gol della squadra.</p>"+teamFilter(ME,false)+"<div class='grid'>";
   for(const g of giocatori){
     const card=g[7].includes("espulsione")?'<span class="esp">'+esc(g[7])+"</span>":(g[7].includes("ammonizione")?'<span class="amm">'+esc(g[7])+"</span>":esc(g[7]));
-    h+='<div class="player"><div class="top"><span class="num">'+g[0]+'</span><div><div class="name">'+esc(g[1])+'</div><div class="role">'+esc(g[2])+"</div></div></div><dl><div><dt>Presenze</dt><dd>"+esc(g[3])+"</dd></div><div><dt>Gol</dt><dd>"+esc(g[4])+"</dd></div><div><dt>Media gol</dt><dd>"+esc(g[5])+"</dd></div><div><dt>Punti MVP</dt><dd>"+esc(g[6])+'</dd></div></dl><p class="pnote">'+(g[8]?esc(g[8])+" ":"")+"Cartellini: "+card+".</p></div>"}
+    const goals=/^\d+$/.test(g[4])?Number(g[4]):null;
+    h+='<div class="player"><div class="top"><span class="num">'+g[0]+'</span><div><div class="name">'+esc(g[1])+'</div><div class="role">'+esc(g[2])+"</div></div></div><dl><div><dt>Presenze</dt><dd>"+esc(g[3])+"</dd></div><div><dt>Gol</dt><dd>"+esc(g[4])+"</dd></div><div><dt>Media gol</dt><dd>"+esc(g[5])+"</dd></div><div><dt>% gol squadra</dt><dd>"+goalShare(goals,ME)+"</dd></div><div><dt>Punti MVP</dt><dd>"+esc(g[6])+'</dd></div></dl><p class="pnote">'+(g[8]?esc(g[8])+" ":"")+"Cartellini: "+card+".</p></div>"}
   return h+"</div>"};
 function roseSection(f){
-  let h="<h2>Rose</h2><p class='note'>"+(f?"Rosa del "+esc(f)+".":"Tutte le 8 squadre, una scheda per squadra.")+" Cartellini di campionato alla 6ª giornata indicati accanto al nome.</p>"+teamFilter(f);
-  const cardMark={};
-  espulsioni.forEach(d=>cardMark[d[0]]='<span class="card-mark esp">1 esp.</span>');
-  ammonizioni.forEach(d=>cardMark[d[0]]='<span class="card-mark amm">'+d[2]+" amm.</span>");
+  let h="<h2>Rose</h2><p class='note'>"+(f?"Rosa del "+esc(f)+".":"Tutte le 8 squadre, una scheda per squadra.")+"</p>"+teamFilter(f);
   for(const [name,players] of rose){
     if(f&&name!==f)continue;
     h+='<div class="rose-team'+(name===ME?" me":"")+'"><h4><span>'+esc(name)+'</span><span class="cnt">'+players.length+" giocatori</span></h4><ul class='rose-list'>";
     for(const raw of players){
       const base=raw.replace(/ \([CP]\)$/,"");
       const role=raw.endsWith("(C)")?'<span class="role-badge captain">Capitano</span>':(raw.endsWith("(P)")?'<span class="role-badge">Portiere</span>':"");
-      h+='<li><span class="pname">'+esc(base)+"</span>"+role+(cardMark[base]||"")+"</li>"}
+      h+='<li><span class="pname">'+esc(base)+"</span>"+role+"</li>"}
     h+="</ul></div>"}
   return h}
 S.campionato["Rose"]=roseSection;S.coppa["Rose"]=roseSection;
-const updating=(title,extra,f)=>"<h2>"+title+"</h2>"+teamFilter(f)+"<div class='empty'><b>Dati in aggiornamento</b>"+extra+(f?" Filtro attivo: "+esc(f)+".":"")+"</div>";
+const updating=(title,extra,f,includeAll=true)=>"<h2>"+title+"</h2>"+teamFilter(f,includeAll)+"<div class='empty'><b>Dati in aggiornamento</b>"+extra+(f?" Filtro attivo: "+esc(f)+".":"")+"</div>";
 S.coppa["Marcatori"]=f=>updating("Classifica marcatori — Coppa","La classifica marcatori di coppa sarà pubblicata appena l'organizzatore fornirà i dati completi dei gironi.",f);
 S.coppa["Premi individuali"]=f=>updating("Premi individuali — Coppa","Le classifiche miglior portiere e miglior giocatore di coppa saranno pubblicate appena l'organizzatore fornirà i dati completi dei gironi.",f);
 S.coppa["Disciplina"]=f=>updating("Situazione disciplinare — Coppa","La situazione disciplinare di coppa sarà pubblicata appena l'organizzatore fornirà i dati completi dei gironi.",f);
 S.coppa["Giocatori"]=f=>{
-  if(f&&f!==ME)return updating("Giocatori "+esc(f)+" — Coppa","Presenze, gol e cartellini dei singoli giocatori in coppa saranno pubblicati appena l'organizzatore fornirà i dati completi.",f);
-  return "<h2>Giocatori Frosinone — Coppa</h2><p class='note'>Gruppo A dopo 3 giornate: Frosinone 4° con 3 punti, 7 gol fatti e 8 subiti. Sconfitta 3-5 col Boca Junior, 0-3 a tavolino col V. Brombeis, vittoria 4-0 in casa dei Lions il 21 dicembre 2026.</p>"+teamFilter(f)+"<div class='empty'><b>Statistiche individuali in aggiornamento</b>Presenze, gol e cartellini dei singoli giocatori in coppa saranno pubblicati appena l'organizzatore fornirà i dati completi.</div>"};
+  const sel=f||ME;
+  if(sel!==ME)return updating("Giocatori "+esc(sel)+" — Coppa","Gol, media gol, percentuale sui gol della squadra e cartellini dei singoli giocatori in coppa saranno pubblicati appena l'organizzatore fornirà i dati completi.",sel,false);
+  return "<h2>Giocatori Frosinone — Coppa</h2><p class='note'>Gruppo A dopo 3 giornate: Frosinone 4° con 3 punti, 7 gol fatti e 8 subiti. Sconfitta 3-5 col Boca Junior, 0-3 a tavolino col V. Brombeis, vittoria 4-0 in casa dei Lions il 21 dicembre 2026.</p>"+teamFilter(ME,false)+"<div class='empty'><b>Statistiche individuali in aggiornamento</b>Gol, media gol, percentuale sui gol della squadra e cartellini dei singoli giocatori in coppa saranno pubblicati appena l'organizzatore fornirà i dati completi.</div>"};
 const ORDER=["Classifica","Calendario","Marcatori","Premi individuali","Disciplina","Giocatori","Rose"];
-let macro="campionato",section="Classifica";const filters={campionato:"",coppa:""};
+let macro="campionato",section="Classifica";const filters={campionato:"",coppa:""},playerFilters={campionato:ME,coppa:ME};
 const macroEl=document.getElementById("macro"),tabs=document.getElementById("tabs"),main=document.getElementById("main");
 function draw(){
   macroEl.innerHTML="";tabs.innerHTML="";
@@ -394,9 +400,9 @@ function draw(){
     b.addEventListener("click",()=>{macro=m;draw()});macroEl.appendChild(b)}
   for(const name of ORDER){const b=document.createElement("button");b.type="button";b.textContent=name;b.className=name===section?"on":"";
     b.addEventListener("click",()=>{section=name;draw();window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"})});tabs.appendChild(b)}
-  main.innerHTML='<section class="on">'+S[macro][section](filters[macro])+"</section>";
+  main.innerHTML='<section class="on">'+S[macro][section](section==="Giocatori"?playerFilters[macro]:filters[macro])+"</section>";
   const sel=main.querySelector("[data-filter]");
-  if(sel)sel.addEventListener("change",()=>{filters[macro]=sel.value;draw()});
+  if(sel)sel.addEventListener("change",()=>{if(section==="Giocatori")playerFilters[macro]=sel.value;else filters[macro]=sel.value;draw()});
 }
 draw();
 </script>
