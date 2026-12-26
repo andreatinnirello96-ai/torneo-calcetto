@@ -247,6 +247,14 @@ const ammonizioni=[
 ["Niccolò Palmieri","V. Brombeis",1,"4ª"],
 ["Samuele Tenti","V. Brombeis",1,"5ª"]];
 
+/* Disciplina coppa dopo 3 giornate (foglio marcatori ufficiale: colonna gialla = ammonizioni, colonna rossa vuota = nessuna espulsione; giornata solo se verificata dai referti) */
+const ammonizioniCoppa=[
+["Devis Torcasso","Boca Junior",2,"2ª, 3ª"],
+["Manuel Torcasso","Boca Junior",1,""],
+["Antonio Mancino","Boca Junior",1,"3ª"],
+["Silvio Roseo","Lions",1,"2ª"],
+["Francesco Cianci","Boca Junior",1,""]];
+
 const giocatori=[
 [1,"Andrea Tinnirello","Capitano","2 (5ª, 6ª)","0","0","0","0","Rientro: prime presenze alla 5ª e 6ª giornata."],
 [2,"Roberto Quintiliani","Portiere","1 (2ª)","—","—","—","0","2 gol subiti."],
@@ -441,7 +449,12 @@ S.coppa["Premi individuali"]=f=>{
   return "<h2>Premi individuali — Coppa</h2><p class='note'>Punti completi dopo 3 giornate in entrambi i gruppi. In Boca Junior-V. Brombeis (3ª Gruppo A) i premi sul referto erano scritti invertiti: il riassunto ufficiale conferma miglior giocatore Samuele Pasquarelli e miglior portiere Francesco Clavari."+(f?" Solo giocatori del "+esc(f)+", con la posizione nelle classifiche generali.":"")+"</p>"+teamFilter(f)
     +"<h3>Miglior portiere</h3>"+(pr?rankTable('<th class="l">#</th><th class="l">Portiere</th><th class="l">Squadra</th><th>Punti</th>',pr):'<div class="empty"><b>Nessun portiere in classifica</b>Nessun punto miglior portiere nei dati noti per questa squadra.</div>')
     +"<h3>Miglior giocatore</h3>"+(gr?rankTable('<th class="l">#</th><th class="l">Giocatore</th><th class="l">Squadra</th><th>Punti</th>',gr):'<div class="empty"><b>Nessun giocatore in classifica</b>Nessun punto miglior giocatore nei dati noti per questa squadra.</div>')};
-S.coppa["Disciplina"]=f=>updating("Situazione disciplinare — Coppa","La situazione disciplinare di coppa sarà pubblicata appena l'organizzatore fornirà i dati completi dei gironi.",f);
+S.coppa["Disciplina"]=f=>{
+  const ar=ammonizioniCoppa.filter(d=>!f||d[1]===f).map(d=>
+    '<div class="disc-row"><div class="disc-who"><b>'+esc(d[0])+"</b><span>"+esc(d[1])+'</span></div><div class="disc-badge"><b class="amm">'+d[2]+' amm.</b>'+(d[3]?'<span>'+esc(d[3])+' giornata</span>':"")+"</div></div>").join("");
+  return "<h2>Situazione disciplinare — Coppa</h2><p class='note'>Coppa, dopo 3 giornate in entrambi i gruppi, dal foglio marcatori ufficiale dell'organizzatore. La giornata è indicata solo dove verificata dai referti.</p>"+teamFilter(f)
+    +"<h3>Espulsioni</h3><div class='disc-card'><div class=\"disc-empty\">Nessuna espulsione"+(f?" per il "+esc(f):"")+".</div></div>"
+    +"<h3>Ammonizioni</h3><div class='disc-card'>"+(ar||'<div class="disc-empty">Nessuna ammonizione'+(f?" per il "+esc(f):"")+".</div>")+"</div>"};
 S.coppa["Giocatori"]=f=>{
   const sel=f||ME;
   if(sel!==ME)return updating("Giocatori "+esc(sel)+" — Coppa","Gol, media gol, percentuale sui gol della squadra e cartellini dei singoli giocatori in coppa saranno pubblicati appena l'organizzatore fornirà i dati completi.",sel,false);
